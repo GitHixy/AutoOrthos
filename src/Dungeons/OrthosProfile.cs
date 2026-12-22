@@ -43,6 +43,10 @@ public sealed class OrthosProfile : IDungeonProfile
     public uint EntryNpc => 1044504;       // Khatun, the Eight Sentinels
     public string EntryNpcName => "Khatun";
     public Vector3 EntryNpcPosition => new(670.06f, -1.19f, -112.02f);
+    // The Eight Sentinels are behind the Crystal Gate: Burnel, by the aetheryte, takes us there.
+    public uint EntryWarpNpc => 1044509;
+    public string EntryWarpNpcName => "Burnel";
+    public Vector3 EntryWarpNpcPosition => new(16.95f, 20.58f, -664.55f);
 
     public uint PassageObject => 2013287;  // Pylon of Passage
     public string PassageName => "Pylon";
