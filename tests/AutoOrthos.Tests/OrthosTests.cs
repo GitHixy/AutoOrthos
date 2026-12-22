@@ -1,0 +1,181 @@
+using AutoPalace.Dungeons;
+using AutoPalace.Engine;
+using AutoPalace.Game;
+using AutoPalace.Learning;
+using AutoPalace.Models;
+using Xunit;
+
+namespace AutoOrthos.Tests;
+
+/// <summary>Eureka Orthos's profile: the values the rest of the plugin builds on.</summary>
+public class OrthosProfileTests
+{
+    private static readonly IDungeonProfile P = Dungeon.Current;
+
+    [Fact]
+    public void Identity()
+    {
+        Assert.Equal("AutoOrthos", P.PluginName);
+        Assert.Equal("autoorthos", P.SiteApi);
+        Assert.Equal(3u, P.DeepDungeonId);
+        Assert.Equal(100, P.LastFloor);
+        Assert.Equal(21, P.ShortcutFloor);
+    }
+
+    [Theory]
+    [InlineData(10, true)]
+    [InlineData(90, true)]
+    [InlineData(99, true)]
+    [InlineData(100, false)]
+    [InlineData(95, false)]
+    [InlineData(1, false)]
+    public void BossFloors(int floor, bool boss) => Assert.Equal(boss, P.IsBossFloor(floor));
+
+    [Theory]
+    [InlineData(20u, Pomander.Lethargy)]
+    [InlineData(21u, Pomander.Storms)]
+    [InlineData(22u, Pomander.Dread)]
+    [InlineData(23u, Pomander.Safety)]
+    [InlineData(26u, Pomander.Steel)]
+    [InlineData(32u, Pomander.Witching)]
+    [InlineData(33u, Pomander.Serenity)]
+    [InlineData(34u, Pomander.Intuition)]
+    [InlineData(35u, Pomander.Raising)]
+    [InlineData(12u, Pomander.None)]
+    [InlineData(36u, Pomander.None)]
+    public void SheetRowsAreTheProtomanders(uint row, Pomander item) => Assert.Equal(item, P.ItemOfRow(row));
+
+    [Fact]
+    public void SixteenItemsNoneFromThePalace()
+    {
+        Assert.Equal(16, P.Items.Length);
+        Assert.DoesNotContain(Pomander.Rage, P.Items);
+        Assert.DoesNotContain(Pomander.Lust, P.Items);
+        Assert.DoesNotContain(Pomander.Resolution, P.Items);
+    }
+
+    [Fact]
+    public void NamesAreProtomanders() => Assert.Equal("Protomander of Storms", P.ItemName(Pomander.Storms));
+
+    [Theory]
+    [InlineData(1, 82)]
+    [InlineData(25, 90)]
+    [InlineData(60, 90)]
+    public void WantedLevelReachesTheCap(int floor, int level) => Assert.Equal(level, P.WantedLevel(floor));
+}
+
+/// <summary>
+/// The protomander rules: each test is one situation and the protomander (or none) it should give. A failing test
+/// means a rule changed: on purpose, update the test; by accident, fix the rule.
+/// </summary>
+public class ProtomanderPolicyTests
+{
+    private static readonly Arm Steady = new("steady", "Level: level up, then the Pylon", ClearMode.Leveling, 0, 1);
+
+    private static PomanderContext Ctx(int floor, RunKind kind = RunKind.Title) => new()
+    {
+        Palace = new PalaceSnapshot { InPalace = true, Floor = floor },
+        Config = new Configuration(),
+        Kind = kind,
+        Plan = new FloorPlan(Steady, Steady.Clear, Steady.MaxPull, true, false, false, 0.45, "test"),
+        HpRatio = 1f,
+        FloorStartDone = true,
+        BossBuffsDone = true,
+        DangerBuffsDone = true,
+    };
+
+    private static PomanderContext With(PomanderContext c, params (Pomander P, int N)[] bag)
+    {
+        foreach (var (p, n) in bag) c.Palace.Pomanders[(int)p] = n;
+        return c;
+    }
+
+    private static Pomander? Pick(PomanderContext c) => ProtomanderPolicy.Decide(c)?.Pomander;
+
+    [Fact]
+    public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
+
+    [Fact]
+    public void WitchingForAPackOfThree()
+    {
+        var c = With(Ctx(35), (Pomander.Witching, 1), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.Aggro = 3;
+        Assert.Equal(Pomander.Witching, Pick(c));
+    }
+
+    [Fact]
+    public void StormsForAPackWithNoWitchingOnDeepFloors()
+    {
+        var c = With(Ctx(35), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.Aggro = 3;
+        Assert.Equal(Pomander.Storms, Pick(c));
+    }
+
+    [Fact]
+    public void StormsIsKeptForTheDeepFloors()
+    {
+        var c = With(Ctx(15), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.Aggro = 3;
+        Assert.Null(Pick(c));
+    }
+
+    [Fact]
+    public void NoDreadUnderKnockbackPenalty()
+    {
+        var c = With(Ctx(45), (Pomander.Dread, 1));
+        c.InCombat = true;
+        c.Aggro = 1;
+        c.RageForTime = true;
+        c.KnockbackPenalty = true;
+        Assert.Null(Pick(c));
+    }
+
+    [Fact]
+    public void DreadWhenTheClockRunsOut()
+    {
+        var c = With(Ctx(45), (Pomander.Dread, 1));
+        c.InCombat = true;
+        c.Aggro = 1;
+        c.RageForTime = true;
+        Assert.Equal(Pomander.Dread, Pick(c));
+    }
+
+    [Fact]
+    public void BossGetsSteelFirstThenLethargyFrom50()
+    {
+        var c = With(Ctx(60), (Pomander.Steel, 1), (Pomander.Lethargy, 1));
+        c.BossBuffsDone = false;
+        Assert.Equal(Pomander.Steel, Pick(c));
+        c.UsedThisFloor.Add(Pomander.Steel);
+        c.SteelLeft = 300;
+        Assert.Equal(Pomander.Lethargy, Pick(c));
+    }
+
+    [Fact]
+    public void RaisingKeptArmed()
+    {
+        var c = With(Ctx(12), (Pomander.Raising, 1));
+        Assert.Equal(Pomander.Raising, Pick(c));
+    }
+
+    [Fact]
+    public void TrapsSeenEveryDeepFloor()
+    {
+        var c = With(Ctx(41), (Pomander.Sight, 1));
+        c.FloorStartDone = false;
+        Assert.Equal(Pomander.Sight, Pick(c));
+    }
+
+    [Fact]
+    public void SpareSightOnlyBeforeTheDeepFloors()
+    {
+        var c = With(Ctx(22), (Pomander.Sight, 1));
+        c.FloorStartDone = false;
+        Assert.Null(Pick(c));
+        c.Palace.Pomanders[(int)Pomander.Sight] = 2;
+        Assert.Equal(Pomander.Sight, Pick(c));
+    }
+}
