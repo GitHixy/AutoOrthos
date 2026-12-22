@@ -68,6 +68,9 @@ public sealed class OrthosProfile : IDungeonProfile
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (5, 0, 20);
     // Coffers hold no potions here, only the fragments they're bought with.
     public bool PotionsDrop => false;
+    // What the coffers do hold: Hyper-Potions, an instant heal.
+    public uint InstantPotionItem => 38956;
+    public string InstantPotionName => "Hyper-Potion";
 
     // DeepDungeon row 3's sixteen slots, in order (DeepDungeonItem rows 20-35).
     public Pomander[] Items { get; } =
