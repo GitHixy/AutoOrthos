@@ -179,3 +179,25 @@ public class ProtomanderPolicyTests
         Assert.Equal(Pomander.Sight, Pick(c));
     }
 }
+
+/// <summary>Which moves are hidden from behind a wall, read from the community notes.</summary>
+public class LineOfSightTests
+{
+    private static BeastAbility Move(string note, string warning) => new() { Note = note, Warning = warning };
+
+    [Theory]
+    // The Orthos Behemoth's Ecliptic Meteor: the room-wide one this is for.
+    [InlineData("huge pointblank AoE enrage with long cast time; can be LoSed. Used at 40% HP", "explosion", true)]
+    [InlineData("huge pointblank AoE sacrificial enrage; can be LoSed. Used at 30% HP", "explosion", true)]
+    [InlineData("huge untelegraphed sacrificial AoE enrage; can be LoSed. Used at 30% HP", "explosion", true)]
+    [InlineData("untelegraphed huge pointblank AoE; can be LoSed", "other", true)]
+    // Negations don't count.
+    [InlineData("telegraphed line AoE; cannot be LoSed", "", false)]
+    [InlineData("telegraphed donut AoE; CANNOT be LoSed", "donut", false)]
+    [InlineData("huge telegraphed pointblank AoE; inflicts terror (15s); can be interrupted; cannot be LoSed", "pointblank", false)]
+    // Cones are dodged from behind; gap closers and charges aren't hidden from.
+    [InlineData("huge frontal 180 degree AoE with late telegraph - get behind; can also be LoSed", "directional", false)]
+    [InlineData("gap closer (can be LoSed)", "", false)]
+    [InlineData("telegraphed charge attack; can be LoSed (and will otherwise kill you)", "other", false)]
+    public void HideFrom(string note, string warning, bool hide) => Assert.Equal(hide, Move(note, warning).HideFrom);
+}
