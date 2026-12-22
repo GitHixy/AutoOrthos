@@ -66,6 +66,8 @@ public sealed class OrthosProfile : IDungeonProfile
     public string PotionMenuEntry => "Exchange artifacts";
     // One fragment per potion and one fragment per floor-30 clear: few to buy with, so none are required to start.
     public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (5, 0, 20);
+    // Coffers hold no potions here, only the fragments they're bought with.
+    public bool PotionsDrop => false;
 
     // DeepDungeon row 3's sixteen slots, in order (DeepDungeonItem rows 20-35).
     public Pomander[] Items { get; } =
