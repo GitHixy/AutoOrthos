@@ -201,3 +201,23 @@ public class LineOfSightTests
     [InlineData("telegraphed charge attack; can be LoSed (and will otherwise kill you)", "other", false)]
     public void HideFrom(string note, string warning, bool hide) => Assert.Equal(hide, Move(note, warning).HideFrom);
 }
+
+/// <summary>How many exchanges the shop buys: Eureka Orthos's node gives 20 potions for one fragment.</summary>
+public class PotionExchangeTests
+{
+    private static readonly PotionOffer Orthos = new(1770634, "Exchange artifacts", 38941, "Orthos Aetherpool Fragment", 1, 20);
+    private static readonly PotionOffer OneEach = new(1, "Potions", 2, "Potsherd", 1, 1);
+
+    [Theory]
+    [InlineData(0, 20, 10, 1)]    // 0 to 20: one fragment, not twenty
+    [InlineData(4, 20, 10, 1)]    // 16 short: still one
+    [InlineData(0, 60, 10, 3)]
+    [InlineData(0, 60, 2, 2)]     // two fragments left: two
+    [InlineData(20, 20, 10, 0)]
+    [InlineData(990, 999, 10, 0)] // no room in the stack for 20 more
+    public void Orthos20(int have, int target, int fragments, int expected)
+        => Assert.Equal(expected, PotionShop.Exchanges(have, target, fragments, Orthos));
+
+    [Fact]
+    public void OneForOne() => Assert.Equal(15, PotionShop.Exchanges(5, 20, 100, OneEach));
+}
