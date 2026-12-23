@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Numerics;
 using AutoPalace.Game;
@@ -65,8 +66,12 @@ public sealed class OrthosProfile : IDungeonProfile
     public uint HoardObject => 2007542;
     // The Palace's five (the landmine first) and Orthos's own owlet trap.
     public uint[] TrapObjects { get; } = [2007182, 2007183, 2007184, 2007185, 2007186, 2013284];
-    // Twintania's Clone, Turbine: 15 y from the middle. The pushes of floors 60 and 80 go through the immunity.
-    public uint[] KnockbackCasts { get; } = [31467];
+    // Twintania's Clone, Turbine: it goes through Arm's Length and Inner Release, with which VBM takes us for immune and
+    // leaves us far out. Not through her Biting Winds or Twisters.
+    public IReadOnlyDictionary<uint, BossPush> BossPushes { get; } = new Dictionary<uint, BossPush>
+    {
+        [31467] = new(15f, 20f, new Dictionary<uint, float> { [0x3D1E] = 5.5f, [0x1E8910] = 2f }),
+    };
 
     public uint PotionItem => 38944;
     public string PotionName => "Orthos Potion";
