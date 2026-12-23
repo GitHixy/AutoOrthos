@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.9", "Off to cover at once", [
+            new(NoteKind.Fixed, "Running to cover starts at once. It used to wait up to most of a second behind the paths being compared."),
+            new(NoteKind.Fixed, "That wait was sometimes taken for a wall in the way, and good hiding spots were given up for it."),
+        ]),
         new("0.1.8", "Straight to cover", [
             new(NoteKind.Fixed, "Running to cover: a better hiding spot found a moment after setting off is now walked to. Before, the "
                 + "run went on to the first one and turned back too late: it had a part in deaths on floors 7 and 43."),
