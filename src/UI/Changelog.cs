@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.12", "Fewer traps, fewer explosions", [
+            new(NoteKind.Fixed, "Time spent hitting a monster no longer counts as being stuck. More than half of the \"stuck\" walks came "
+                + "from that, and some of them went over possible traps."),
+            new(NoteKind.Fixed, "Getting behind a monster casting a cone goes past the fewest possible traps, from three distances."),
+            new(NoteKind.Fixed, "Silver coffers stay closed during a fight, and below 85% HP: one can blow up for 70% of your HP."),
+            new(NoteKind.Fixed, "With no monster in sight, a place it can't reach is given up at once. It could stand still for minutes "
+                + "asking for the same way."),
+        ]),
         new("0.1.11", "Over the low ones", [
             new(NoteKind.Fixed, "Stopped by something low, like the foot of a staircase, it jumps over it. On floor 9 it could stay "
                 + "stuck there for minutes."),
