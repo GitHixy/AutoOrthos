@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.23", "Stay in cover", [
+            new(NoteKind.Fixed, "In cover from a big attack like Ecliptic Meteor, VBM no longer walks you back out before it goes off."),
+            new(NoteKind.Fixed, "The target no longer flickers on the way to an Accursed Hoard or the Pylon: VBM kept taking one the plugin had just let go."),
+            new(NoteKind.Fixed, "An Accursed Hoard with no trap-free way to it is looked at again from further on, instead of being given up for the whole floor."),
+            new(NoteKind.Fixed, "Hyper-Potions drunk in the middle of an attack are counted."),
+            new(NoteKind.Added, "A \"More plugins\" page: the other deep dungeon plugins, the engine they share, and what donations go towards."),
+        ]),
         new("0.1.22", "Ready in a moment", [
             new(NoteKind.Added, "Overlay: a thin bar under a potion's name fills up while it recharges, and goes away once it's ready."),
             new(NoteKind.Added, "The plugin site counts the runs going on right now. The plugin tells it when yours starts or stops and every 2 minutes in between, "
