@@ -8,6 +8,19 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.2", "Traps seen, packs survived", [
+            new(NoteKind.Fixed, "After a Protomander of Sight the landmines and the other traps shared with the Palace are recognised. "
+                + "Only the owlet trap was, so walks went straight over the rest."),
+            new(NoteKind.Fixed, "Dodges go round known trap spots when there's a clear way out."),
+            new(NoteKind.Fixed, "Protomanders used in the middle of a fight no longer get dropped by the game right after another action."),
+            new(NoteKind.Fixed, "Heading for the Pylon, it no longer starts a fight with a sleeping monster as the last one dies."),
+            new(NoteKind.Fixed, "The Orthoknight's blast after Electromagnetism is stepped out of even when immune to the pull."),
+            new(NoteKind.Improved, "Hyper-Potions go by how many are in the bag: with ten or more, drunk under 80% HP in a fight and "
+                + "under 70% while recovering. The last two are kept for half HP."),
+            new(NoteKind.Improved, "From floor 31 a spare Steel and a spare Strength are used for the packs; the last of each stays for the boss."),
+            new(NoteKind.Improved, "Tanks with plenty of Hyper-Potions keep pulling packs with one big defensive ready."),
+            new(NoteKind.Fixed, "A death is put down to the monster whose cast landed, not the one being hit."),
+        ]),
         new("0.1.1", "Dodges that keep walking", [
             new(NoteKind.Fixed, "Dodging a monster's move no longer stutters: the walk was stopped and started again several "
                 + "times a second, so the character barely moved. Hiding from the Demolisher's Self-detonate and the "
