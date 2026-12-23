@@ -58,7 +58,8 @@ public sealed class OrthosProfile : IDungeonProfile
     public uint SilverCoffer => 2007357;
     public uint GoldCoffer => 2007358;
     public uint HoardObject => 2007542;
-    public uint[] TrapObjects { get; } = [2013284];
+    // The Palace's five (the landmine first) and Orthos's own owlet trap.
+    public uint[] TrapObjects { get; } = [2007182, 2007183, 2007184, 2007185, 2007186, 2013284];
 
     public uint PotionItem => 38944;
     public string PotionName => "Orthos Potion";

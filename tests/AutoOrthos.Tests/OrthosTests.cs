@@ -55,6 +55,14 @@ public class OrthosProfileTests
     }
 
     [Fact]
+    public void RevealedTrapsIncludeThePalaceKinds()
+    {
+        Assert.Equal(2007182u, P.TrapObjects[0]);   // the landmine
+        Assert.Contains(2007184u, P.TrapObjects);
+        Assert.Contains(2013284u, P.TrapObjects);
+    }
+
+    [Fact]
     public void NamesAreProtomanders() => Assert.Equal("Protomander of Storms", P.ItemName(Pomander.Storms));
 
     [Theory]
