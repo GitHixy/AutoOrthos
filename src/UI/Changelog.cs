@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.8", "Straight to cover", [
+            new(NoteKind.Fixed, "Running to cover: a better hiding spot found a moment after setting off is now walked to. Before, the "
+                + "run went on to the first one and turned back too late: it had a part in deaths on floors 7 and 43."),
+            new(NoteKind.Fixed, "On slopes, a hiding spot has to be covered at its own height, not at the height you start from."),
+            new(NoteKind.Fixed, "No protomander on the way to cover: using one stops you for a second or more."),
+        ]),
         new("0.1.7", "Staying in cover", [
             new(NoteKind.Fixed, "Hiding from Quake, Self-detonate and the like: cover is no longer left because another monster's cone "
                 + "or line is on you, unless the new spot is safe from both or there's time to come back. 0.1.6 made this worse."),
