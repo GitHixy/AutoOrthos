@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.17", "A longer way round", [
+            new(NoteKind.Fixed, "Turning round near sleeping monsters goes farther. Short turns left you back at the same spot seconds later, "
+                + "again and again."),
+            new(NoteKind.Fixed, "With the Pylon open, turning round never takes you away from it."),
+        ]),
         new("0.1.16", "Mind who's behind you", [
             new(NoteKind.Added, "Ranged jobs, casters and healers no longer back up into sleeping monsters: near one's reach they turn round, "
                 + "to a clear spot still in range of the target."),
