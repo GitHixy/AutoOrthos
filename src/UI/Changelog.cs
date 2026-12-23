@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.18", "One Acheron at a time", [
+            new(NoteKind.Fixed, "Quake (Orthos Acheron, floors 41-44) takes all your HP, and the interrupt comes back only as fast as one Acheron casts it. "
+                + "With two of them around, no more monsters are pulled in."),
+            new(NoteKind.Fixed, "The interrupt is kept for casts like Quake while a monster that has one is in the fight."),
+            new(NoteKind.Improved, "Quake with the interrupt on cooldown: running behind a wall or out of its range uses all the time the cast leaves."),
+        ]),
         new("0.1.17", "A longer way round", [
             new(NoteKind.Fixed, "Turning round near sleeping monsters goes farther. Short turns left you back at the same spot seconds later, "
                 + "again and again."),
