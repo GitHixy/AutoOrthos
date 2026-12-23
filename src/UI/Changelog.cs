@@ -8,6 +8,19 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.3", "Safer dodges from floor 31 on", [
+            new(NoteKind.Fixed, "Cones out of a monster's back (the Bergthurs's Elbow Drop) are dodged from the front. The dodge "
+                + "used to walk right into them."),
+            new(NoteKind.Fixed, "A circle landing on you during a dodge (the Huwasi's Boulder Toss) is stepped out of first."),
+            new(NoteKind.Fixed, "A hiding spot with a wall in the way is given up for another one."),
+            new(NoteKind.Fixed, "Waiting clear of a cast no longer counts as being stuck, which walked you back into it."),
+            new(NoteKind.Fixed, "Interrupts and stuns wait for the previous action to finish, so the game no longer drops them."),
+            new(NoteKind.Improved, "Several casts at once, like two chimeras' Voices, are dodged to one spot safe from all of them."),
+            new(NoteKind.Improved, "When every way out crosses a trap shown by Sight, a small hit is taken instead."),
+            new(NoteKind.Improved, "One protomander per pack: Storms alone on four or more monsters when there's one to spare, "
+                + "not a Witching first."),
+            new(NoteKind.Added, "Arm's Length or Surecast against Twintania's Clone's Turbine on floor 40."),
+        ]),
         new("0.1.2", "Traps seen, packs survived", [
             new(NoteKind.Fixed, "After a Protomander of Sight the landmines and the other traps shared with the Palace are recognised. "
                 + "Only the owlet trap was, so walks went straight over the rest."),
