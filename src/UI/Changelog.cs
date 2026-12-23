@@ -8,6 +8,15 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.16", "Mind who's behind you", [
+            new(NoteKind.Added, "Ranged jobs, casters and healers no longer back up into sleeping monsters: near one's reach they turn round, "
+                + "to a clear spot still in range of the target."),
+            new(NoteKind.Improved, "Dodges go to the side without sleeping monsters when the cast leaves time for it."),
+            new(NoteKind.Improved, "A DPS kills what it meets until the Pylon opens. The monsters it skipped used to join the next fight."),
+            new(NoteKind.Fixed, "Hyper-Potions on bosses: a Gemdraught at the start shares their cooldown and kept them out for most of the fight."),
+            new(NoteKind.Fixed, "Item Penalty: with two Protomanders of Serenity or more, one lifts it on any floor. Without, it's one monster at a time."),
+            new(NoteKind.Fixed, "Every place where a wall stopped a walk is remembered, so the next way round is a different one."),
+        ]),
         new("0.1.15", "Round the wall, not into it", [
             new(NoteKind.Fixed, "Ecliptic Meteor (Orthos Behemoth, floors 5-9): the way to cover is worked out step by step round the walls, through a "
                 + "door into the next room if need be, or out of its range. It ran into walls and got you killed. Quake and Self-detonate too."),
