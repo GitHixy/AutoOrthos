@@ -13,6 +13,8 @@ public class InstantPotionTests
     [InlineData(3, 1, false, 0.6f)]
     [InlineData(3, 3, false, 0.7f)]
     [InlineData(5, 1, true, 0.7f)]
+    [InlineData(10, 1, false, 0.8f)]
+    [InlineData(117, 3, false, 0.8f)]
     public void TheLineFollowsTheStock(int inBag, int onUs, bool boss, float line)
         => Assert.Equal(line, InstantPotionRule.Line(inBag, onUs, boss));
 
