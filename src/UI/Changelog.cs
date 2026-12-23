@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.10", "No more waiting at a closed Pylon", [
+            new(NoteKind.Fixed, "With nothing left to fight nearby and the Pylon still closed, it goes on to a room it hasn't seen. "
+                + "Before, it could stand there until the hour ran out."),
+            new(NoteKind.Fixed, "Cover from Ecliptic Meteor and the like comes before stepping out of smaller blasts."),
+            new(NoteKind.Fixed, "Hiding spots are judged from the ground you stand on, not from inside the mound under it."),
+            new(NoteKind.Improved, "The Pylon's place is guessed from Orthos's own room size, so the way there is chosen better."),
+        ]),
         new("0.1.9", "Off to cover at once", [
             new(NoteKind.Fixed, "Running to cover starts at once. It used to wait up to most of a second behind the paths being compared."),
             new(NoteKind.Fixed, "That wait was sometimes taken for a wall in the way, and good hiding spots were given up for it."),
