@@ -100,6 +100,17 @@ public class ProtomanderPolicyTests
 
     private static Pomander? Pick(PomanderContext c) => ProtomanderPolicy.Decide(c)?.Pomander;
 
+    [Theory]
+    [InlineData(18, 2, true)]
+    [InlineData(18, 1, false)]
+    [InlineData(21, 1, true)]
+    public void SerenityLiftsAnItemPenalty(int floor, int count, bool used)
+    {
+        var c = With(Ctx(floor), (Pomander.Serenity, count));
+        c.ItemPenalty = true;
+        Assert.Equal(used ? Pomander.Serenity : null, Pick(c));
+    }
+
     [Fact]
     public void EmptyBagGivesNothing() => Assert.Null(Pick(Ctx(15)));
 

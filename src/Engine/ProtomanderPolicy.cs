@@ -23,9 +23,9 @@ public static class ProtomanderPolicy
         bool Fresh(Pomander x) => Has(x) && !c.UsedThisFloor.Contains(x);
         var title = c.Kind == RunKind.Title;
 
-        // No items: Serenity is the only way out, a whole floor without potions can kill.
+        // No items: Serenity is the only way out, a whole floor without potions can kill. Up to 20 the last one is kept.
         if (c.ItemPenalty)
-            return cfg.PomanderSerenity && !c.InCombat && p.Floor > 20 && Fresh(Pomander.Serenity)
+            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 20 || p.Count(Pomander.Serenity) >= 2)
                 ? (Pomander.Serenity, "No items on this floor") : null;
         var dreadWorks = !c.KnockbackPenalty;
         // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
