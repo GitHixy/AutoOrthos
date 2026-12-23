@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.21", "Potions that last", [
+            new(NoteKind.Fixed, "VBM no longer drinks your Orthos Potions. On every job but tanks it had one each time HP fell under 60%, however few "
+                + "were left, and they were gone before the deep floors. AutoOrthos alone decides now; Hyper-Potions work as before."),
+            new(NoteKind.Fixed, "Fights on the way to an Accursed Hoard no longer use up the time given to reach it, so fewer are left behind."),
+            new(NoteKind.Improved, "With run sharing on, a boss kill or the end of a run reaches the site within half a minute instead of about five."),
+        ]),
         new("0.1.20", "Through the open doors", [
             new(NoteKind.Fixed, "Walking to the Pylon, a coffer or a monster: when the way goes through a corridor this floor has closed, it's planned "
                 + "again through the open doors. You could stand still for up to two minutes with the Pylon already open."),
