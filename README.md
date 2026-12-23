@@ -40,7 +40,7 @@ Eureka Orthos needs *Delve into Myth* (level 81, after floor 50 of the Palace of
 - **Storms on Dread Beasts** (Demi-Cochma, Lamia Queen, Meracydian Clone): every monster on the floor drops to a few HP, the beast included.
 - **Raising** kept armed; **Steel**, **Strength** and **Lethargy** before bosses; **Lethargy** near a dangerous monster.
 - **Sight** and **Safety** from floor 21, every floor from 31 (one trap can end a run there).
-- **Dread** when the set's hour is running out, and as a last resort past floor 30.
+- **Dread** when the set's hour is running out, and as a last resort past floor 30. A DPS also spends a spare one on a floor's kills, from floor 21.
 - **Serenity** against bad enchantments and no-items floors, **Purity** against pox, **Flight**, **Affluence**, **Fortune** and **Intuition** on ordinary floors.
 
 ## Building

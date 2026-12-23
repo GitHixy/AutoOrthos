@@ -246,6 +246,22 @@ public class ProtomanderPolicyTests
         Assert.Equal(Pomander.Dread, Pick(c));
     }
 
+    [Theory]
+    [InlineData(25, 2, 0, true, true)]
+    [InlineData(25, 1, 0, true, false)]  // the last one is kept
+    [InlineData(25, 2, 8, true, false)]  // the Pylon is nearly open
+    [InlineData(15, 3, 0, true, false)]
+    [InlineData(25, 3, 0, false, false)] // tanks and healers keep theirs
+    public void ADpsSpendsASpareDreadOnTheKills(int floor, int count, int progress, bool dps, bool used)
+    {
+        var c = With(Ctx(floor), (Pomander.Dread, count));
+        c.InCombat = true;
+        c.Aggro = 1;
+        c.Dps = dps;
+        c.Palace.PassageProgress = progress;
+        Assert.Equal(used ? Pomander.Dread : null, Pick(c));
+    }
+
     [Fact]
     public void BossGetsSteelFirstThenLethargyFrom50()
     {
