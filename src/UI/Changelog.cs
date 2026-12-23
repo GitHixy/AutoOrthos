@@ -8,6 +8,15 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.19", "Two runs, and Lethargy where it works", [
+            new(NoteKind.Added, "A title run in each save slot. Starting on another job no longer deletes the saved run: the new one begins in the other "
+                + "slot, once you agree to that slot being reset. Back on the first job, Start carries on from its floor."),
+            new(NoteKind.Fixed, "Lethargy is no longer used on bosses: they attack as fast with it. Other monsters attack every 9 seconds instead of 3, "
+                + "so from floor 21 it goes to dangerous monsters, to packs when there's no Witching, and to a floor's start with a spare one."),
+            new(NoteKind.Added, "A DPS with two Dreads or more uses a spare one on a floor's kills, from floor 21. The last one is kept."),
+            new(NoteKind.Improved, "Up to floor 30, standing still between possible traps ends at the second stop in the same place, and the way past the "
+                + "fewest of them is taken at once when there's no other."),
+        ]),
         new("0.1.18", "One Acheron at a time", [
             new(NoteKind.Fixed, "Quake (Orthos Acheron, floors 41-44) takes all your HP, and the interrupt comes back only as fast as one Acheron casts it. "
                 + "With two of them around, no more monsters are pulled in."),
