@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.22", "Ready in a moment", [
+            new(NoteKind.Added, "Overlay: a thin bar under a potion's name fills up while it recharges, and goes away once it's ready."),
+            new(NoteKind.Added, "The plugin site counts the runs going on right now. The plugin tells it when yours starts or stops and every 2 minutes in between, "
+                + "with a random id and nothing about your character. \"Share anonymous stats\" turns it off."),
+        ]),
         new("0.1.21", "Potions that last", [
             new(NoteKind.Fixed, "VBM no longer drinks your Orthos Potions. On every job but tanks it had one each time HP fell under 60%, however few "
                 + "were left, and they were gone before the deep floors. AutoOrthos alone decides now; Hyper-Potions work as before."),
