@@ -147,6 +147,18 @@ public class ProtomanderPolicyTests
         Assert.Equal(expected, Pick(c));
     }
 
+    [Theory]
+    [InlineData(31, 2, 0, Pomander.Steel)]
+    [InlineData(31, 1, 0, null)]            // the last one is the boss's
+    [InlineData(31, 2, 300, null)]          // still running from the floor before
+    [InlineData(25, 2, 0, null)]
+    public void ASpareSteelForTheDeepFloors(int floor, int count, int left, Pomander? expected)
+    {
+        var c = With(Ctx(floor), (Pomander.Steel, count));
+        c.SteelLeft = left;
+        Assert.Equal(expected, Pick(c));
+    }
+
     [Fact]
     public void StrengthOnAnEarlyBoss()
     {

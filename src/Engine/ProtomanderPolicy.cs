@@ -128,6 +128,14 @@ public static class ProtomanderPolicy
                 return (Pomander.Strength, "Dangerous monster nearby");
         }
 
+        // ------------------------------------------------------------ deep floors
+        // From 31 monsters hit about twice as hard as before 21: a pack is worth a spare Steel, then a spare Strength
+        // (both last eight minutes, over floors). The last of each stays for the boss.
+        if (title && p.Floor >= 31 && !p.IsBossFloor)
+            foreach (var x in new[] { Pomander.Steel, Pomander.Strength })
+                if (p.Count(x) >= 2 && Fresh(x) && !Lasts(x))
+                    return (x, "Deep floor: a spare one for the packs");
+
         // ------------------------------------------------------------ the clock
         if (title && c.SetLate && !p.IsBossFloor && Spare(Pomander.Strength)
             && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
