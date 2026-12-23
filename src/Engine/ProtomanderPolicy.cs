@@ -58,10 +58,10 @@ public static class ProtomanderPolicy
         if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1
             && c.HpRatio >= 0.6f && dreadWorks && Fresh(Pomander.Dread))
             return (Pomander.Dread, "the set's clock is running out: Dread for the kills");
-        // The same with a spare Storms: a hit each for what's on us. In a fight only, since whatever is out of combat
-        // heals back up. The last one stays for a Dread Beast or an emergency.
+        // No Dread: Storms, a hit each for what's on us. With two or more on us only, since whatever is out of combat
+        // heals back up.
         if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 2
-            && p.Count(Pomander.Storms) >= 2 && Fresh(Pomander.Storms))
+            && Fresh(Pomander.Storms))
             return (Pomander.Storms, "the set's clock is running out: Storms for the kills");
 
         // ------------------------------------------------------------ emergencies

@@ -124,14 +124,14 @@ public class ProtomanderPolicyTests
 
     [Theory]
     [InlineData(2, false, Pomander.Storms)]
-    [InlineData(1, false, null)] // the last one is kept
+    [InlineData(1, false, null)] // one monster isn't worth it
     [InlineData(2, true, null)]  // the Pylon is open: no kill needed
-    public void ASpareStormsForTheClock(int count, bool open, Pomander? expected)
+    public void StormsForTheClock(int aggro, bool open, Pomander? expected)
     {
-        var c = With(Ctx(25), (Pomander.Storms, count));
+        var c = With(Ctx(25), (Pomander.Storms, 1));
         if (open) c.Palace.PassageProgress = 11;
         c.InCombat = true;
-        c.Aggro = 2;
+        c.Aggro = aggro;
         c.RageForTime = true;
         Assert.Equal(expected, Pick(c));
     }
