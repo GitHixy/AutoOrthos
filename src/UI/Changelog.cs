@@ -8,6 +8,20 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.5", "Dodges that know the walls", [
+            new(NoteKind.Fixed, "Dodges no longer run into walls. Corridors closed on this floor are known from the start, and so are "
+                + "the walls that stop you without blocking the view."),
+            new(NoteKind.Fixed, "Blasts are stepped out of by their real size, in whichever direction is open, instead of running "
+                + "twice as far as needed."),
+            new(NoteKind.Fixed, "No more stop and go out of Electromagnetism, or rocking on the edge of a blast."),
+            new(NoteKind.Fixed, "A circle landing on you while you look away from a gaze (the Brobinyak's Body Slam) is walked out of, "
+                + "back still turned."),
+            new(NoteKind.Fixed, "Paths through open corridors are no longer given up as blocked."),
+            new(NoteKind.Fixed, "Silver coffers wait for the end of the fight: an exploding one takes 70% of your HP."),
+            new(NoteKind.Improved, "Self-detonate and Ecliptic Meteor: cover is picked by the real walk to it, or you run out of range. "
+                + "Tanks use their invulnerability when caught in the open."),
+            new(NoteKind.Improved, "The nine floors before a boss leave as much of the hour as that boss took you before."),
+        ]),
         new("0.1.4", "Hoard sacks", [
             new(NoteKind.Added, "The Accursed Hoard's Bronze, Silver and Gold-tinged Sacks are taken to Valeroine, next to Khatun, "
                 + "between runs. Needs 2 free inventory slots; the switch is in the campaign settings."),
