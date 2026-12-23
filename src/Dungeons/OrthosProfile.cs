@@ -56,8 +56,7 @@ public sealed class OrthosProfile : IDungeonProfile
 
     public uint PassageObject => 2013287;  // Pylon of Passage
     public string PassageName => "Pylon";
-    // Room spacing not measured here yet: the Palace's, until the atlas has Pylon spots to fit it on.
-    public Vector2 RoomPitch => new(39.5f, 39.8f);
+    public Vector2 RoomPitch => new(64f, 64f); // fitted on the Pylons seen on floors 1-50
     public uint BossExitObject => 2013286; // Pylon of Return
     public uint LobbyExitObject => 2013290;
     // Coffers and the hoard use the same objects in every deep dungeon (VBM's AutoClear).
