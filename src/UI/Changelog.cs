@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.4", "Hoard sacks", [
+            new(NoteKind.Added, "The Accursed Hoard's Bronze, Silver and Gold-tinged Sacks are taken to Valeroine, next to Khatun, "
+                + "between runs. Needs 2 free inventory slots; the switch is in the campaign settings."),
+        ]),
         new("0.1.3", "Safer dodges from floor 31 on", [
             new(NoteKind.Fixed, "Cones out of a monster's back (the Bergthurs's Elbow Drop) are dodged from the front. The dodge "
                 + "used to walk right into them."),
