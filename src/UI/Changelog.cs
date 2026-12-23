@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.13", "Standing in the right place", [
+            new(NoteKind.Fixed, "Floor 40, Twintania's Clone: Turbine throws you even with Arm's Length, so it's no longer spent on it. "
+                + "You wait near the middle instead, where it can't throw you onto the edge or through a Biting Wind."),
+            new(NoteKind.Fixed, "Getting out of one monster's area no longer walks into or along another's."),
+            new(NoteKind.Improved, "The Orthonaga's Cursed Gaze only reaches its front: you step to its side, and keep fighting if you're already there."),
+            new(NoteKind.Improved, "Traps shown by Sight are passed closer, with fewer long ways round."),
+        ]),
         new("0.1.12", "Fewer traps, fewer explosions", [
             new(NoteKind.Fixed, "Time spent hitting a monster no longer counts as being stuck. More than half of the \"stuck\" walks came "
                 + "from that, and some of them went over possible traps."),
