@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.15", "Round the wall, not into it", [
+            new(NoteKind.Fixed, "Ecliptic Meteor (Orthos Behemoth, floors 5-9): the way to cover is worked out step by step round the walls, through a "
+                + "door into the next room if need be, or out of its range. It ran into walls and got you killed. Quake and Self-detonate too."),
+            new(NoteKind.Fixed, "A walk to the Pylon or a coffer stopped by a wall looks for a way round it, instead of trying the same way again and again."),
+            new(NoteKind.Fixed, "No Orthos Potion before a hit that takes all your HP: it changed nothing."),
+            new(NoteKind.Added, "With the Pylon open, a coffer with no monster around it is opened when it's a short detour."),
+            new(NoteKind.Improved, "Attacked on the Pylon with the transference already under way: you stay on it and fight from there."),
+        ]),
         new("0.1.14", "Not back into it", [
             new(NoteKind.Fixed, "Pulling a fight away from sleeping monsters no longer walks you through a cast, like the Orthos Dahak's the Look. "
                 + "It killed ranged jobs on the first floors."),
