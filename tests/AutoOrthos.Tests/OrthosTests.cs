@@ -303,6 +303,13 @@ public class LineOfSightTests
     [InlineData("gap closer (can be LoSed)", "", false)]
     [InlineData("telegraphed charge attack; can be LoSed (and will otherwise kill you)", "other", false)]
     public void HideFrom(string note, string warning, bool hide) => Assert.Equal(hide, Move(note, warning).HideFrom);
+
+    [Theory]
+    [InlineData("huge pointblank AoE; can be interrupted or LoSed", true, true)]
+    [InlineData("huge pointblank AoE; can be LoSed", false, false)]
+    [InlineData("untelegraphed AoE; can be interrupted", true, false)]
+    public void TheInterruptIsKeptForARoomWideBlast(string note, bool interruptible, bool kept)
+        => Assert.Equal(kept, new BeastAbility { Note = note, Warning = "other", Interruptible = interruptible }.KeepsInterrupt);
 }
 
 /// <summary>How many exchanges the shop buys: Eureka Orthos's node gives 20 potions for one fragment.</summary>
