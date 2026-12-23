@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.6", "Gazes among other attacks", [
+            new(NoteKind.Fixed, "Turning away from a gaze never steps into another monster's circle, line or cone (the Orthos Shabti's "
+                + "Death's Door kills in one hit), and one already on you is walked out of, back still turned."),
+            new(NoteKind.Fixed, "From floor 31 on, no marked attack is treated as harmless just because it never hit you."),
+            new(NoteKind.Fixed, "A big hit is remembered for the attack you stood in, not for another one ending at the same moment."),
+            new(NoteKind.Improved, "The Orthoiksalion's Tailwind (another monster hits twice as hard for a minute) gets stunned when "
+                + "possible, and the monster it lands on dies first."),
+        ]),
         new("0.1.5", "Dodges that know the walls", [
             new(NoteKind.Fixed, "Dodges no longer run into walls. Corridors closed on this floor are known from the start, and so are "
                 + "the walls that stop you without blocking the view."),
