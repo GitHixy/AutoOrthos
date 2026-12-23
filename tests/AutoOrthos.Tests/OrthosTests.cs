@@ -123,12 +123,13 @@ public class ProtomanderPolicyTests
     }
 
     [Theory]
-    [InlineData(2, false, Pomander.Storms)]
-    [InlineData(1, false, null)] // one monster isn't worth it
-    [InlineData(2, true, null)]  // the Pylon is open: no kill needed
-    public void StormsForTheClock(int aggro, bool open, Pomander? expected)
+    [InlineData(2, 2, false, Pomander.Storms)]
+    [InlineData(1, 2, false, null)] // the last one is a Dread Beast's
+    [InlineData(2, 1, false, null)] // one monster isn't worth it
+    [InlineData(2, 2, true, null)]  // the Pylon is open: no kill needed
+    public void ASpareStormsForTheClock(int count, int aggro, bool open, Pomander? expected)
     {
-        var c = With(Ctx(25), (Pomander.Storms, 1));
+        var c = With(Ctx(25), (Pomander.Storms, count));
         if (open) c.Palace.PassageProgress = 11;
         c.InCombat = true;
         c.Aggro = aggro;
