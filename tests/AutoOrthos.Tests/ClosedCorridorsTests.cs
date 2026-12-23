@@ -41,4 +41,16 @@ public class ClosedCorridorsTests
         Assert.Empty(ClosedCorridors.Of(3, 22, 6, [15, 15, 15]));
         Assert.Empty(Room12(0));
     }
+
+    [Fact]
+    public void TheDoorsTellWhereTheRoomsAre()
+    {
+        var at = ClosedCorridors.Middles(1, 34, 1);
+        Assert.InRange(Vector2.Distance(new Vector2(-300f, 364f), at[17]!.Value), 0f, 5f);
+        Assert.InRange(Vector2.Distance(new Vector2(-235f, 370f), at[18]!.Value), 0f, 5f);
+        // At the edge: its door north gives the x, the rows above the z.
+        Assert.Equal(-300f, at[22]!.Value.X, 1);
+        Assert.InRange(at[22]!.Value.Y, 405f, 435f);
+        Assert.All(ClosedCorridors.Middles(1, 34, 3), m => Assert.Null(m));
+    }
 }
