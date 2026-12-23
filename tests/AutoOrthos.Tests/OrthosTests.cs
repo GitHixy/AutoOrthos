@@ -262,15 +262,37 @@ public class ProtomanderPolicyTests
         Assert.Equal(used ? Pomander.Dread : null, Pick(c));
     }
 
+    [Theory]
+    [InlineData(15, 3, false)]
+    [InlineData(25, 2, false)]
+    [InlineData(25, 3, true)]
+    [InlineData(35, 1, false)] // the last one waits for a killer or a pack
+    [InlineData(35, 2, true)]
+    public void ASpareLethargyAtTheStartOfAFloor(int floor, int count, bool used)
+    {
+        var c = With(Ctx(floor), (Pomander.Lethargy, count));
+        c.FloorStartDone = false;
+        Assert.Equal(used ? Pomander.Lethargy : null, Pick(c));
+    }
+
     [Fact]
-    public void BossGetsSteelFirstThenLethargyFrom50()
+    public void LethargyForAPackBeforeStorms()
+    {
+        var c = With(Ctx(35), (Pomander.Lethargy, 1), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.Aggro = 3;
+        Assert.Equal(Pomander.Lethargy, Pick(c));
+    }
+
+    [Fact]
+    public void BossGetsSteelAndNoLethargy()
     {
         var c = With(Ctx(60), (Pomander.Steel, 1), (Pomander.Lethargy, 1));
         c.BossBuffsDone = false;
         Assert.Equal(Pomander.Steel, Pick(c));
         c.UsedThisFloor.Add(Pomander.Steel);
         c.SteelLeft = 300;
-        Assert.Equal(Pomander.Lethargy, Pick(c));
+        Assert.Null(Pick(c));
     }
 
     [Fact]

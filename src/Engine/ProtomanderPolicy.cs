@@ -7,7 +7,7 @@ namespace AutoPalace.Engine;
 /// Which protomander to use right now, if any, in Eureka Orthos. Big pulls and emergencies first, then cures, then
 /// the boss and danger buffs, then the floor-start routine. The same shape as the Palace's rules, with Orthos's own
 /// three in place of Rage, Lust and Resolution: Storms (every monster on the floor down to a few HP), Lethargy (every
-/// monster on the floor slowed for ten minutes) and Dread (the dreadnaught, whose Rotosmash kills most monsters in a
+/// monster on the floor but a boss attacks every 9 s instead of 3) and Dread (the dreadnaught, whose Rotosmash kills most monsters in a
 /// hit, and does nothing under Knockback Penalty).
 /// </summary>
 public static class ProtomanderPolicy
@@ -56,7 +56,11 @@ public static class ProtomanderPolicy
             return (Pomander.Storms, $"{c.Aggro} enemies on us: a spare Storms");
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15))
             return (Pomander.Witching, $"{c.Aggro} enemies on us");
-        // No Witching for this pack: Storms takes every monster on the floor down to a few HP, so the pull ends in
+        // No Witching for this pack: Lethargy cuts its attacks to a third (not its casts), and saves the Storms.
+        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !handled && !WitchingReady()
+            && p.Floor >= 21 && Fresh(Pomander.Lethargy))
+            return (Pomander.Lethargy, $"{c.Aggro} enemies on us and no Witching: Lethargy");
+        // No Lethargy either: Storms takes every monster on the floor down to a few HP, so the pull ends in
         // a hit each. It works on the whole floor, not just the pack: kept for the deep floors.
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !handled && !WitchingReady()
             && p.Floor >= 31 && Fresh(Pomander.Storms))
@@ -123,17 +127,15 @@ public static class ProtomanderPolicy
                 return (Pomander.Steel, "Boss ahead");
             if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Strength))
                 return (Pomander.Strength, "Boss ahead");
-            // Lethargy slows everything on the floor, the boss included: from 50, or from a stack of two.
-            if (cfg.PomanderBuffsOnBoss && Fresh(Pomander.Lethargy) && (p.Floor >= 50 || p.Count(Pomander.Lethargy) >= 2))
-                return (Pomander.Lethargy, "Boss ahead: slow it down");
+            // No Lethargy: bosses attack as fast with it as without.
             return null;
         }
 
         // ------------------------------------------------------------ a known killer is close
         if (c.DangerNear && !c.DangerBuffsDone && title)
         {
-            // Lethargy first: ten minutes of every monster on the floor slowed, the dangerous one included.
-            if (Fresh(Pomander.Lethargy) && p.Floor >= 31 && p.Count(Pomander.Lethargy) >= 2)
+            // Lethargy first: the dangerous one attacks a third as often, like every other monster on the floor.
+            if (Fresh(Pomander.Lethargy) && p.Floor >= 21)
                 return (Pomander.Lethargy, "Dangerous monster nearby: slow the floor");
             bool Plenty(Pomander x) => Spare(x) && !Lasts(x) && p.Floor > 30 && p.Count(x) >= 3;
             if (Plenty(Pomander.Steel))
@@ -174,8 +176,8 @@ public static class ProtomanderPolicy
                     return (Pomander.Safety, deep ? "Deep floor: disarm the traps" : "Disarm the traps (a spare Safety)");
                 if (mid && p.Count(Pomander.Sight) >= (deep || keepNone ? 1 : 2) && Fresh(Pomander.Sight) && !c.UsedThisFloor.Contains(Pomander.Safety))
                     return (Pomander.Sight, deep ? "Deep floor: show the traps" : "Show the traps (a spare Sight)");
-                // A full stack of Lethargy on a deep floor: one goes, the other two stay for bosses and killers.
-                if (deep && p.Count(Pomander.Lethargy) >= 3 && Fresh(Pomander.Lethargy))
+                // The last Lethargy stays for a dangerous monster or a pack.
+                if (mid && p.Count(Pomander.Lethargy) >= (deep ? 2 : 3) && Fresh(Pomander.Lethargy))
                     return (Pomander.Lethargy, "Slow the floor (a spare Lethargy)");
                 if (p.Floor < 71 && p.Floor % 10 is >= 1 and <= 7 && p.Count(Pomander.Intuition) >= 2 && Fresh(Pomander.Intuition))
                     return (Pomander.Intuition, "Look for the Accursed Hoard (a spare Intuition)");
