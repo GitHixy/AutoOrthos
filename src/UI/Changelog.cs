@@ -8,6 +8,15 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.7", "Staying in cover", [
+            new(NoteKind.Fixed, "Hiding from Quake, Self-detonate and the like: cover is no longer left because another monster's cone "
+                + "or line is on you, unless the new spot is safe from both or there's time to come back. 0.1.6 made this worse."),
+            new(NoteKind.Fixed, "Pulling a fight away from sleeping monsters goes past no wall and no possible trap."),
+            new(NoteKind.Fixed, "No more running from a cast your interrupt is already stopping, sometimes over a trap."),
+            new(NoteKind.Fixed, "From floor 31 on, tanks use their invulnerability when a room-wide attack catches them in the open."),
+            new(NoteKind.Improved, "Hiding spots with a walk past no possible trap come first."),
+            new(NoteKind.Improved, "The set's clock expects a longer boss fight when there's no Strength for it."),
+        ]),
         new("0.1.6", "Gazes among other attacks", [
             new(NoteKind.Fixed, "Turning away from a gaze never steps into another monster's circle, line or cone (the Orthos Shabti's "
                 + "Death's Door kills in one hit), and one already on you is walked out of, back still turned."),
