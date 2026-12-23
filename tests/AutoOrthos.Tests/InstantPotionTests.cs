@@ -1,0 +1,26 @@
+using AutoPalace.Engine;
+using Xunit;
+
+namespace AutoOrthos.Tests;
+
+/// <summary>The HP under which a Hyper-Potion goes in.</summary>
+public class InstantPotionTests
+{
+    [Theory]
+    [InlineData(0, 4, true, 0f)]
+    [InlineData(1, 4, true, 0.5f)]
+    [InlineData(2, 1, false, 0.5f)]
+    [InlineData(3, 1, false, 0.6f)]
+    [InlineData(3, 3, false, 0.7f)]
+    [InlineData(5, 1, true, 0.7f)]
+    public void TheLineFollowsTheStock(int inBag, int onUs, bool boss, float line)
+        => Assert.Equal(line, InstantPotionRule.Line(inBag, onUs, boss));
+
+    [Theory]
+    [InlineData(0, false, 0f)]
+    [InlineData(2, true, 0f)]
+    [InlineData(2, false, 0.5f)]
+    [InlineData(3, true, 0.7f)]
+    public void BetweenFightsTheReserveStaysUnlessHpDoesNotComeBack(int inBag, bool regenerates, float line)
+        => Assert.Equal(line, InstantPotionRule.RestLine(inBag, regenerates));
+}
