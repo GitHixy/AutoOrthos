@@ -8,6 +8,16 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.20", "Through the open doors", [
+            new(NoteKind.Fixed, "Walking to the Pylon, a coffer or a monster: when the way goes through a corridor this floor has closed, it's planned "
+                + "again through the open doors. You could stand still for up to two minutes with the Pylon already open."),
+            new(NoteKind.Fixed, "Closed in between possible traps, they're ignored only to get out: they count again as soon as a fight starts. "
+                + "A landmine could hit you in the middle of it."),
+            new(NoteKind.Fixed, "An Accursed Hoard dug up during a fight or a transformation is done with. You no longer walk back to where it was."),
+            new(NoteKind.Fixed, "Dread waits until the Accursed Hoard in sight is dug up, and a DPS uses a spare one only with three monsters or more nearby."),
+            new(NoteKind.Improved, "Where the Pylon is before it's in sight: worked out from the floor's doors, no longer about 50 yalms off."),
+            new(NoteKind.Improved, "Up to floor 30 with 80% HP or more, the way past the fewest possible traps is taken at once when there's no other."),
+        ]),
         new("0.1.19", "Two runs, and Lethargy where it works", [
             new(NoteKind.Added, "A title run in each save slot. Starting on another job no longer deletes the saved run: the new one begins in the other "
                 + "slot, once you agree to that slot being reset. Back on the first job, Start carries on from its floor."),
