@@ -45,11 +45,17 @@ public static class ProtomanderPolicy
 
         // ------------------------------------------------------------ big pulls
         var bigPull = c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3;
-        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && WitchingReady())
+        // One answer per pack: right after a Witching or a Storms, what's on us is harmless or nearly dead.
+        var handled = c.SinceWitching < TimeSpan.FromSeconds(25) || c.SinceStorms < TimeSpan.FromSeconds(15);
+        // A spare Storms on a crowd saves the Witching, and the kills open the Pylon. The last one stays for a Dread Beast.
+        if (cfg.PomanderEmergency && c.InCombat && bigPull && c.Aggro >= 4 && !handled && !p.IsBossFloor
+            && p.Floor >= 31 && p.Count(Pomander.Storms) >= 2 && Fresh(Pomander.Storms))
+            return (Pomander.Storms, $"{c.Aggro} enemies on us: a spare Storms");
+        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15))
             return (Pomander.Witching, $"{c.Aggro} enemies on us");
         // No Witching for this pack: Storms takes every monster on the floor down to a few HP, so the pull ends in
         // a hit each. It works on the whole floor, not just the pack: kept for the deep floors.
-        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !WitchingReady()
+        if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !handled && !WitchingReady()
             && p.Floor >= 31 && Fresh(Pomander.Storms))
             return (Pomander.Storms, $"{c.Aggro} enemies on us and no Witching: Storms");
 
@@ -69,7 +75,7 @@ public static class ProtomanderPolicy
         {
             if (title && !c.RaisingArmed && Has(Pomander.Raising))
                 return (Pomander.Raising, $"HP {c.HpRatio:P0}: a second life now");
-            if (c.Aggro >= 2 && WitchingReady() && !p.IsBossFloor)
+            if (c.Aggro >= 2 && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15) && !p.IsBossFloor)
                 return (Pomander.Witching, $"HP {c.HpRatio:P0} with {c.Aggro} enemies on us");
             if ((p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");

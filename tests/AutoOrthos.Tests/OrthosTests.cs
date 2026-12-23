@@ -121,6 +121,45 @@ public class ProtomanderPolicyTests
         Assert.Equal(Pomander.Storms, Pick(c));
     }
 
+    [Theory]
+    [InlineData(37, 5, 2, Pomander.Storms)]     // a spare one on a crowd: the Witching is saved
+    [InlineData(37, 5, 1, Pomander.Witching)]   // the last Storms stays for a Dread Beast
+    [InlineData(25, 5, 2, Pomander.Witching)]
+    public void ASpareStormsBeforeTheWitching(int floor, int aggro, int storms, Pomander expected)
+    {
+        var c = With(Ctx(floor), (Pomander.Witching, 3), (Pomander.Storms, storms));
+        c.InCombat = true;
+        c.TankPacks = true;
+        c.Aggro = aggro;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(4, null)]                       // that pack is witched already
+    [InlineData(40, Pomander.Storms)]
+    public void NoStormsRightAfterAWitching(int secondsAgo, Pomander? expected)
+    {
+        var c = With(Ctx(37), (Pomander.Witching, 2), (Pomander.Storms, 2));
+        c.InCombat = true;
+        c.TankPacks = true;
+        c.Aggro = 6;
+        c.UsedThisFloor.Add(Pomander.Witching);
+        c.SinceWitching = TimeSpan.FromSeconds(secondsAgo);
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Fact]
+    public void NoWitchingRightAfterAStorms()
+    {
+        var c = With(Ctx(37), (Pomander.Witching, 2), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.TankPacks = true;
+        c.Aggro = 6;
+        c.UsedThisFloor.Add(Pomander.Storms);
+        c.SinceStorms = TimeSpan.FromSeconds(3);
+        Assert.Null(Pick(c));
+    }
+
     [Fact]
     public void StormsIsKeptForTheDeepFloors()
     {
