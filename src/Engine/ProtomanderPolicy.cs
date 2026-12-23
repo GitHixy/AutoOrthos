@@ -15,6 +15,9 @@ public static class ProtomanderPolicy
     /// <summary>Pylon progress (open at 11) up to which enough kills are left for a spare Dread to be worth it.</summary>
     private const int SpareDreadUntil = 5;
 
+    /// <summary>Monsters in reach for a spare Dread to be worth it.</summary>
+    private const int SpareDreadMonsters = 3;
+
     public static (Pomander Pomander, string Why)? Decide(PomanderContext c)
     {
         var p = c.Palace;
@@ -67,13 +70,14 @@ public static class ProtomanderPolicy
             return (Pomander.Storms, $"{c.Aggro} enemies on us and no Witching: Storms");
 
         // The set's hour running out: the dreadnaught one-shots the kills the Pylon still wants. Only healthy (no
-        // healing while transformed), with the Pylon still closed and a fight on.
-        if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1
+        // healing while transformed), with the Pylon still closed, a fight on and no hoard to dig up first.
+        if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && !c.HoardAhead
             && c.HpRatio >= 0.6f && dreadWorks && Fresh(Pomander.Dread))
             return (Pomander.Dread, "the set's clock is running out: Dread for the kills");
-        // A DPS with a spare one, early in the floor's kills: at three, the next one stays in its coffer. The last one is
+        // A DPS with a spare one and monsters around, early in the floor's kills: at three, the next one stays in its coffer. The last one is
         // kept for the clock and for emergencies.
         if (c.InCombat && title && c.Dps && p.Floor >= 21 && !p.IsBossFloor && p.PassageProgress <= SpareDreadUntil && c.Aggro >= 1
+            && c.MonstersNear >= SpareDreadMonsters && !c.HoardAhead
             && c.HpRatio >= 0.6f && dreadWorks && p.Count(Pomander.Dread) >= 2 && Fresh(Pomander.Dread))
             return (Pomander.Dread, "a spare Dread for the kills");
         // No Dread: a spare Storms, a hit each for what's on us. With two or more on us only, since whatever is out of

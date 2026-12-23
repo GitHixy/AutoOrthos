@@ -257,8 +257,26 @@ public class ProtomanderPolicyTests
         var c = With(Ctx(floor), (Pomander.Dread, count));
         c.InCombat = true;
         c.Aggro = 1;
+        c.MonstersNear = 3;
         c.Dps = dps;
         c.Palace.PassageProgress = progress;
+        Assert.Equal(used ? Pomander.Dread : null, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(3, false, false, true)]
+    [InlineData(2, false, false, false)] // too few monsters around for it
+    [InlineData(5, true, false, false)]  // the hoard first
+    [InlineData(5, true, true, false)]
+    [InlineData(1, false, true, true)]   // the clock takes whatever is there
+    public void NoDreadOnTheWayToTheHoard(int near, bool hoard, bool late, bool used)
+    {
+        var c = With(Ctx(25), (Pomander.Dread, 2));
+        c.InCombat = c.Dps = true;
+        c.Aggro = 1;
+        c.MonstersNear = near;
+        c.HoardAhead = hoard;
+        c.RageForTime = late;
         Assert.Equal(used ? Pomander.Dread : null, Pick(c));
     }
 
