@@ -48,6 +48,11 @@ public sealed class OrthosProfile : IDungeonProfile
     public string EntryWarpNpcName => "Burnel";
     public Vector3 EntryWarpNpcPosition => new(16.95f, 20.58f, -664.55f);
 
+    public uint AppraiserNpc => 1044502;
+    public string AppraiserName => "Valeroine";
+    public Vector3 AppraiserPosition => new(672.61f, -1.20f, -117.18f);
+    public string SackSuffix => "-tinged Sack";
+
     public uint PassageObject => 2013287;  // Pylon of Passage
     public string PassageName => "Pylon";
     // Room spacing not measured here yet: the Palace's, until the atlas has Pylon spots to fit it on.

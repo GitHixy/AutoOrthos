@@ -66,9 +66,4 @@ public sealed unsafe partial class Runner
     private partial bool DungeonHoldsFocus() => false;
 
     private partial void ResetDungeonFloor() { }
-
-    // The Accursed Hoard's sacks go to Valeroine in Mor Dhona: not handled yet, they wait in the bags.
-    private partial void ResetOutsideErrands() { }
-
-    private partial bool UpdateOutsideErrands(DateTime now) => false;
 }
