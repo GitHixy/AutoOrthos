@@ -58,6 +58,11 @@ public static class ProtomanderPolicy
         if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1
             && c.HpRatio >= 0.6f && dreadWorks && Fresh(Pomander.Dread))
             return (Pomander.Dread, "the set's clock is running out: Dread for the kills");
+        // The same with a spare Storms: a hit each for what's on us. In a fight only, since whatever is out of combat
+        // heals back up. The last one stays for a Dread Beast or an emergency.
+        if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 2
+            && p.Count(Pomander.Storms) >= 2 && Fresh(Pomander.Storms))
+            return (Pomander.Storms, "the set's clock is running out: Storms for the kills");
 
         // ------------------------------------------------------------ emergencies
         if (cfg.PomanderEmergency && c.InCombat && c.HpRatio < c.Plan.EmergencyHp)
@@ -97,9 +102,9 @@ public static class ProtomanderPolicy
         {
             if (cfg.PomanderRaisingOnBoss && title && Fresh(Pomander.Raising) && !c.RaisingArmed)
                 return (Pomander.Raising, "Boss ahead: a second life");
-            // From 50 every boss gets everything; before that Steel always (their big hits hurt at level 81-90) and
-            // Strength from a stack of two.
-            bool ForBoss(Pomander x) => Fresh(x) && !Lasts(x) && (!title || p.Floor >= 50 || x == Pomander.Steel || p.Count(x) >= 2);
+            // Steel and Strength on every boss: their big hits hurt from level 81 on, and the fight is the longest
+            // stretch of the set's hour (eight minutes of +30% damage).
+            bool ForBoss(Pomander x) => Fresh(x) && !Lasts(x);
             if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Steel))
                 return (Pomander.Steel, "Boss ahead");
             if (cfg.PomanderBuffsOnBoss && ForBoss(Pomander.Strength))
@@ -124,7 +129,7 @@ public static class ProtomanderPolicy
         }
 
         // ------------------------------------------------------------ the clock
-        if (title && p.Floor >= 31 && c.SetLate && !p.IsBossFloor && Spare(Pomander.Strength)
+        if (title && c.SetLate && !p.IsBossFloor && Spare(Pomander.Strength)
             && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
             return (Pomander.Strength, "Catching up on the set clock");
 

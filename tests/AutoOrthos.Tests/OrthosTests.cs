@@ -122,6 +122,38 @@ public class ProtomanderPolicyTests
         Assert.Null(Pick(c));
     }
 
+    [Theory]
+    [InlineData(2, false, Pomander.Storms)]
+    [InlineData(1, false, null)] // the last one is kept
+    [InlineData(2, true, null)]  // the Pylon is open: no kill needed
+    public void ASpareStormsForTheClock(int count, bool open, Pomander? expected)
+    {
+        var c = With(Ctx(25), (Pomander.Storms, count));
+        if (open) c.Palace.PassageProgress = 11;
+        c.InCombat = true;
+        c.Aggro = 2;
+        c.RageForTime = true;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
+    [InlineData(2, Pomander.Strength)]
+    [InlineData(1, null)] // the last one is the boss's
+    public void ASpareStrengthForTheClock(int count, Pomander? expected)
+    {
+        var c = With(Ctx(25), (Pomander.Strength, count));
+        c.SetLate = true;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Fact]
+    public void StrengthOnAnEarlyBoss()
+    {
+        var c = With(Ctx(20), (Pomander.Strength, 1));
+        c.BossBuffsDone = false;
+        Assert.Equal(Pomander.Strength, Pick(c));
+    }
+
     [Fact]
     public void NoDreadUnderKnockbackPenalty()
     {

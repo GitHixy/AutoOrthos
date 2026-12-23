@@ -35,7 +35,11 @@ public sealed unsafe partial class Runner
         if (beast == null) return;
         // Already brought down (Storms, or a fight going well): nothing to do.
         if (beast.CurrentHp < beast.MaxHp / 10) return;
-        if (Snap.Count(Pomander.Storms) > 0 && !usedThisFloor.Contains(Pomander.Storms) && !GameActions.HasStatus(Ids.ItemPenalty))
+        // On the way out with the Pylon open, and it hasn't noticed us: leave it behind.
+        if (HeadingOut && !InFight(beast)) return;
+        // Storms went in moments ago: its HP is about to drop.
+        if (usedThisFloor.Contains(Pomander.Storms)) return;
+        if (Snap.Count(Pomander.Storms) > 0 && !GameActions.HasStatus(Ids.ItemPenalty))
         {
             if (UsePomanderTracked(Pomander.Storms, now))
                 Note($"Floor {floor}: a Dread Beast ({beast.En()}) {Vector3.Distance(beast.Position, player.Position):F0} y away: {Palace.Name(Pomander.Storms)}.");
