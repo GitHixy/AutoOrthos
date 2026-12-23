@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.14", "Not back into it", [
+            new(NoteKind.Fixed, "Pulling a fight away from sleeping monsters no longer walks you through a cast, like the Orthos Dahak's the Look. "
+                + "It killed ranged jobs on the first floors."),
+            new(NoteKind.Fixed, "Casts that only scratch a tank are no longer taken as harmless on the other jobs."),
+            new(NoteKind.Fixed, "Hiding from Quake and the like: only cover you can reach in time, going round walls and possible traps on the way."),
+            new(NoteKind.Improved, "Overlay: Hyper-Potions have a tile of their own, next to the Orthos Potions."),
+        ]),
         new("0.1.13", "Standing in the right place", [
             new(NoteKind.Fixed, "Floor 40, Twintania's Clone: Turbine throws you even with Arm's Length, so it's no longer spent on it. "
                 + "You wait near the middle instead, where it can't throw you onto the edge or through a Biting Wind."),
