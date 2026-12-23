@@ -43,6 +43,10 @@ Eureka Orthos needs *Delve into Myth* (level 81, after floor 50 of the Palace of
 - **Dread** when the set's hour is running out, and as a last resort past floor 30. A DPS also spends a spare one on a floor's kills, from floor 21, with three monsters or more nearby. A hoard in sight is dug up first.
 - **Serenity** against bad enchantments and no-items floors, **Purity** against pox, **Flight**, **Affluence**, **Fortune** and **Intuition** on ordinary floors.
 
+## Anonymous stats
+
+By default the plugin sends each floor it plays to the plugin site (job, floor, time, lowest HP, kills, deaths and their cause, protomanders, aetherpool), and says when a run is going. With each floor goes a recording of its fights, about 6 KB: where you and the monsters stood, what was cast, HP and the effects on you. No other player is ever in it. A random id tells installations apart. Your character name, world and chat are never sent. Turn it all off in Settings with "Share anonymous stats", or only the recordings with "Share fight recordings".
+
 ## Building
 
 ```

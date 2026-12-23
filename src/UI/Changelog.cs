@@ -8,6 +8,16 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.24", "Lessons from every fight", [
+            new(NoteKind.Added, "Fight recordings, on by default: with each floor's report goes a small recording of its fights (about 6 KB): where you and the "
+                + "monsters stood, casts, HP and the effects on you. No names, no other players. Dodges, pulls and boss fights get better from them. "
+                + "\"Share fight recordings\" in Settings turns them off, and with \"Share anonymous stats\" off nothing is sent."),
+            new(NoteKind.Fixed, "Coffers right next to you or next to the way out are opened on slow floors too. After 3 minutes on a floor they were all "
+                + "left behind, which cost DPS the most."),
+            new(NoteKind.Fixed, "On the way to the Pylon, you stop for a coffer in reach instead of walking past it."),
+            new(NoteKind.Fixed, "Traps shown by a Sight are walked around with room to spare."),
+            new(NoteKind.Improved, "Under Lethargy a big attack like Self-detonate takes 30 seconds: you keep fighting and take cover only near its end."),
+        ]),
         new("0.1.23", "Stay in cover", [
             new(NoteKind.Fixed, "In cover from a big attack like Ecliptic Meteor, VBM no longer walks you back out before it goes off."),
             new(NoteKind.Fixed, "The target no longer flickers on the way to an Accursed Hoard or the Pylon: VBM kept taking one the plugin had just let go."),
