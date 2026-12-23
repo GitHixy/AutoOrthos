@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.11", "Over the low ones", [
+            new(NoteKind.Fixed, "Stopped by something low, like the foot of a staircase, it jumps over it. On floor 9 it could stay "
+                + "stuck there for minutes."),
+            new(NoteKind.Improved, "Stopped by something solid the navmesh doesn't know, it remembers the place and plans a way round it."),
+        ]),
         new("0.1.10", "No more waiting at a closed Pylon", [
             new(NoteKind.Fixed, "With nothing left to fight nearby and the Pylon still closed, it goes on to a room it hasn't seen. "
                 + "Before, it could stand there until the hour ran out."),
