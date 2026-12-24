@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.30", "Never two at once", [
+            new(NoteKind.Improved, "Jobs other than tanks pull pairs apart too, not just groups of three. In recorded floors, having two monsters on you at once "
+                + "was several times deadlier than having one."),
+            new(NoteKind.Fixed, "A monster that couldn't be pulled on its own is tried again after each kill, instead of being given up for the whole floor."),
+            new(NoteKind.Fixed, "A monster that walks off while you're pulling it is followed."),
+        ]),
         new("0.1.29", "Clear the way out", [
             new(NoteKind.Fixed, "With the Pylon open, a group asleep on your way to it, or to a coffer next to it, is pulled apart one monster at a time. "
                 + "Tanks taking packs still walk through."),
