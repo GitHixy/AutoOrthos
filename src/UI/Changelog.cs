@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.45", "Who keeps switching VBM off?", [
+            new(NoteKind.Fixed, "Another plugin that keeps switching VBM off made the character walk 3 yalms and stand still until the next check, 4 seconds later. "
+                + "VBM now comes back on at once, and the chat names the loaded plugins that could be behind it."),
+        ]),
         new("0.1.44", "Past the Dread Beast", [
             new(NoteKind.Fixed, "A Dread Beast in a room you have to cross, with the pylon still closed: the character turned back and circled the same rooms, up to 15 minutes on one floor. "
                 + "Now it goes round the beast, wide enough not to be noticed, or behind its back."),
