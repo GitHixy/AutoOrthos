@@ -18,6 +18,9 @@ public static class ProtomanderPolicy
     /// <summary>Monsters in reach for a spare Dread to be worth it.</summary>
     private const int SpareDreadMonsters = 3;
 
+    /// <summary>HP share under which a single monster is worth a Storms or a Dread: above it, Steel and potions are enough.</summary>
+    private const float LoneMonsterHp = 0.4f;
+
     public static (Pomander Pomander, string Why)? Decide(PomanderContext c)
     {
         var p = c.Palace;
@@ -96,10 +99,11 @@ public static class ProtomanderPolicy
             if ((p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
             // Storms ends a fight that's going wrong on any floor but a boss's.
-            if (!p.IsBossFloor && c.Aggro >= 1 && Fresh(Pomander.Storms))
+            var goingWrong = c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < LoneMonsterHp);
+            if (!p.IsBossFloor && goingWrong && Fresh(Pomander.Storms))
                 return (Pomander.Storms, $"HP {c.HpRatio:P0} with {c.Aggro} on us: Storms");
             // The dreadnaught as the last resort past 30, while there's HP left to spend.
-            if (title && p.Floor >= 31 && !p.IsBossFloor && dreadWorks && Fresh(Pomander.Dread) && c.Aggro >= 1 && c.HpRatio >= 0.3f)
+            if (title && p.Floor >= 31 && !p.IsBossFloor && dreadWorks && Fresh(Pomander.Dread) && goingWrong && c.HpRatio >= 0.3f)
                 return (Pomander.Dread, $"HP {c.HpRatio:P0} with {c.Aggro} on us: Dread to end it");
         }
 

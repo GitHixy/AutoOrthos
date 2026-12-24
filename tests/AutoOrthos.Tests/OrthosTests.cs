@@ -171,6 +171,21 @@ public class ProtomanderPolicyTests
         Assert.Null(Pick(c));
     }
 
+    [Theory]
+    [InlineData(1, 0.42f, Pomander.Storms, null)]  // a single monster: Steel and potions first
+    [InlineData(1, 0.35f, Pomander.Storms, Pomander.Storms)]
+    [InlineData(2, 0.42f, Pomander.Storms, Pomander.Storms)]
+    [InlineData(1, 0.42f, Pomander.Dread, null)]
+    [InlineData(1, 0.35f, Pomander.Dread, Pomander.Dread)]
+    public void ALoneMonsterTakesLowHp(int aggro, float hp, Pomander held, Pomander? expected)
+    {
+        var c = With(Ctx(31), (held, 1));
+        c.InCombat = true;
+        c.Aggro = aggro;
+        c.HpRatio = hp;
+        Assert.Equal(expected, Pick(c));
+    }
+
     [Fact]
     public void StormsIsKeptForTheDeepFloors()
     {
