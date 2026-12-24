@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.38", "Out of the fire", [
+            new(NoteKind.Added, "Safety net for damage dealers and healers: standing still in an attack marked on the ground that is about to land, you're now "
+                + "walked out of it, no farther than needed."),
+            new(NoteKind.Fixed, "Red Mage no longer uses Corps-a-corps: the dash went straight over known traps and into the reach of dangerous monsters."),
+        ]),
         new("0.1.37", "Mind the Dread Beast behind you", [
             new(NoteKind.Fixed, "Ranged jobs, casters and healers no longer back up into a Dread Beast while fighting something else: the fight turns round as soon as "
                 + "one is in sight, 25 yalms away."),
