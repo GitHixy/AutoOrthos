@@ -37,7 +37,7 @@ Eureka Orthos needs *Delve into Myth* (level 81, after floor 50 of the Palace of
 ## Protomanders
 
 - **Witching** for every new pack of three or more; **Storms** when there's no Witching left on the deep floors, and as an emergency.
-- **Storms on Dread Beasts** (Demi-Cochma, Lamia Queen, Meracydian Clone): every monster on the floor drops to a few HP, the beast included.
+- **Storms on Dread Beasts** (Demi-Cochma, Lamia Queen, Meracydian Clone): every monster on the floor drops to a few HP, the beast included. Used once the beast is fighting you: before that it heals back up. Without one in the bag, every walk keeps out of a beast's sight.
 - **Raising** kept armed; **Steel** and **Strength** before bosses; **Lethargy** near a dangerous monster, on a pack without Witching, and at the start of a floor with a spare one (it does nothing to bosses).
 - **Sight** and **Safety** from floor 21, every floor from 31 (one trap can end a run there).
 - **Dread** when the set's hour is running out, and as a last resort past floor 30. A DPS also spends a spare one on a floor's kills, from floor 21, with three monsters or more nearby. A hoard in sight is dug up first.

@@ -20,8 +20,9 @@ public sealed unsafe partial class Runner
     private partial void EndBossTactics() { }
 
     /// <summary>
-    /// A Dread Beast close by: they hit far above the floor and solo players don't fight them at full HP. Storms puts
-    /// every monster on the floor, the beast included, down to a few HP, which makes it one more kill.
+    /// A Dread Beast on us: no job wins that fight at full HP. Storms puts every monster on the floor, the beast
+    /// included, down to a few HP, which makes it one more kill. Never before it's in the fight: out of combat it gets
+    /// 10% back every 3 seconds, and is whole again by the time we reach it.
     /// </summary>
     private partial void DungeonMobsFirst(DateTime now)
     {
@@ -30,16 +31,15 @@ public sealed unsafe partial class Runner
         var beast = Plugin.ObjectTable.OfType<IBattleNpc>()
             .Where(n => GameActions.IsEnemy(n) && !n.IsDead && n.CurrentHp > 0
                         && n.StatusList.Any(s => s.StatusId == DreadBeastAura)
-                        && Vector3.Distance(n.Position, player.Position) < 30f)
+                        && Vector3.Distance(n.Position, player.Position) < 50f)
+            .OrderByDescending(InFight)
             .FirstOrDefault();
         if (beast == null) return;
         // Already brought down (Storms, or a fight going well): nothing to do.
         if (beast.CurrentHp < beast.MaxHp / 10) return;
-        // On the way out with the Pylon open, and it hasn't noticed us: leave it behind.
-        if (HeadingOut && !InFight(beast)) return;
         // Storms went in moments ago: its HP is about to drop.
         if (usedThisFloor.Contains(Pomander.Storms)) return;
-        if (Snap.Count(Pomander.Storms) > 0 && !GameActions.HasStatus(Ids.ItemPenalty))
+        if (InFight(beast) && Snap.Count(Pomander.Storms) > 0 && !GameActions.HasStatus(Ids.ItemPenalty))
         {
             if (UsePomanderTracked(Pomander.Storms, now))
                 Note($"Floor {floor}: a Dread Beast ({beast.En()}) {Vector3.Distance(beast.Position, player.Position):F0} y away: {Palace.Name(Pomander.Storms)}.");
@@ -48,7 +48,8 @@ public sealed unsafe partial class Runner
         if (now - lastDreadBeastNote > TimeSpan.FromMinutes(1))
         {
             lastDreadBeastNote = now;
-            Note($"Floor {floor}: a Dread Beast ({beast.En()}) nearby and no {Palace.Name(Pomander.Storms)} to bring it down.");
+            Note($"Floor {floor}: a Dread Beast ({beast.En()}) {Vector3.Distance(beast.Position, player.Position):F0} y away, "
+                 + $"{Snap.Count(Pomander.Storms)} {Palace.Name(Pomander.Storms)} in the bag{(InFight(beast) ? ", and it's on us" : "")}.");
         }
     }
 
@@ -60,6 +61,13 @@ public sealed unsafe partial class Runner
     private partial (Pomander Pomander, string Why)? DecidePomander(PomanderContext c) => ProtomanderPolicy.Decide(c);
 
     private partial SkillTimer? DungeonSkillTimer(IBattleNpc n, double secondsInFight, bool witched) => null;
+
+    /// <summary>A Dread Beast, unless it's down to its last HP.</summary>
+    private static partial bool NeverWake(IBattleNpc n)
+        => n.StatusList.Any(s => s.StatusId == DreadBeastAura) && n.CurrentHp >= n.MaxHp / 10;
+
+    private partial bool NeverWakeHandled
+        => Snap.Count(Pomander.Storms) > 0 && !usedThisFloor.Contains(Pomander.Storms) && !GameActions.HasStatus(Ids.ItemPenalty);
 
     private partial string? DungeonMovementHold() => null;
 
