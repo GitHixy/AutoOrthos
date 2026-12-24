@@ -96,10 +96,10 @@ public static class ProtomanderPolicy
                 return (Pomander.Raising, $"HP {c.HpRatio:P0}: a second life now");
             if (c.Aggro >= 2 && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15) && !p.IsBossFloor)
                 return (Pomander.Witching, $"HP {c.HpRatio:P0} with {c.Aggro} enemies on us");
-            if ((p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
+            if (!c.AllWitched && (p.IsBossFloor || c.HpRatio < 0.5f ? Fresh(Pomander.Steel) : Spare(Pomander.Steel)) && c.SteelLeft <= 0)
                 return (Pomander.Steel, $"HP {c.HpRatio:P0}: harden up");
-            // Storms ends a fight that's going wrong on any floor but a boss's.
-            var goingWrong = c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < LoneMonsterHp);
+            // Storms ends a fight that's going wrong on any floor but a boss's. Not one that's all witched: potions have the time.
+            var goingWrong = !c.AllWitched && (c.Aggro >= 2 || (c.Aggro == 1 && c.HpRatio < LoneMonsterHp));
             if (!p.IsBossFloor && goingWrong && Fresh(Pomander.Storms))
                 return (Pomander.Storms, $"HP {c.HpRatio:P0} with {c.Aggro} on us: Storms");
             // The dreadnaught as the last resort past 30, while there's HP left to spend.

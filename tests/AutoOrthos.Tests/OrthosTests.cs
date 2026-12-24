@@ -186,6 +186,21 @@ public class ProtomanderPolicyTests
         Assert.Equal(expected, Pick(c));
     }
 
+    [Theory]
+    [InlineData(true, null)]
+    [InlineData(false, Pomander.Storms)]
+    public void NothingMoreOnAWitchedPack(bool witched, Pomander? expected)
+    {
+        var c = With(Ctx(37), (Pomander.Storms, 1));
+        c.InCombat = true;
+        c.Aggro = 2;
+        c.HpRatio = 0.36f;
+        c.UsedThisFloor.Add(Pomander.Witching);
+        c.SinceWitching = TimeSpan.FromSeconds(4);
+        c.AllWitched = witched;
+        Assert.Equal(expected, Pick(c));
+    }
+
     [Fact]
     public void StormsIsKeptForTheDeepFloors()
     {
