@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.34", "Moving when it matters", [
+            new(NoteKind.Fixed, "Jobs that cast spells no longer stop to cast while running from an attack: moving comes first and breaks off the spell. "
+                + "They could stand still several times on the way to cover."),
+            new(NoteKind.Improved, "Red Mage heals itself with Vercure between fights."),
+            new(NoteKind.Fixed, "With the Pylon open and VBM standing still, you walk there after 4 seconds instead of up to 30."),
+        ]),
         new("0.1.33", "Around the Dread Beast", [
             new(NoteKind.Fixed, "A walk to the Pylon no longer passes right by a Dread Beast when there's no Protomander of Storms: it goes to another room "
                 + "and tries again once the beast has moved on. Only when the beast stays there for a long time does it go past."),
