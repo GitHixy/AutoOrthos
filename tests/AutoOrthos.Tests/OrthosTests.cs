@@ -388,10 +388,11 @@ public class LineOfSightTests
     [InlineData("telegraphed line AoE; cannot be LoSed", "", false)]
     [InlineData("telegraphed donut AoE; CANNOT be LoSed", "donut", false)]
     [InlineData("huge telegraphed pointblank AoE; inflicts terror (15s); can be interrupted; cannot be LoSed", "pointblank", false)]
-    // Cones are dodged from behind; gap closers and charges aren't hidden from.
+    // Cones are dodged from behind; gap closers and most charges aren't hidden from.
     [InlineData("huge frontal 180 degree AoE with late telegraph - get behind; can also be LoSed", "directional", false)]
     [InlineData("gap closer (can be LoSed)", "", false)]
-    [InlineData("telegraphed charge attack; can be LoSed (and will otherwise kill you)", "other", false)]
+    [InlineData("telegraphed charge attack; can be LoSed (and will otherwise kill you)", "other", true)]
+    [InlineData("charge attack on marked player; can be LoSed", "other", false)]
     public void HideFrom(string note, string warning, bool hide) => Assert.Equal(hide, Move(note, warning).HideFrom);
 
     [Theory]

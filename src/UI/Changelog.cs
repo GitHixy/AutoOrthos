@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.44", "Past the Dread Beast", [
+            new(NoteKind.Fixed, "A Dread Beast in a room you have to cross, with the pylon still closed: the character turned back and circled the same rooms, up to 15 minutes on one floor. "
+                + "Now it goes round the beast, wide enough not to be noticed, or behind its back."),
+            new(NoteKind.Fixed, "The Orthos Rockfin's Aqua Spear (floors 51-60) kills in one hit unless a wall is in between: it's hidden from like Ecliptic Meteor."),
+            new(NoteKind.Fixed, "Two minutes around the same spot with every way refused: straight on to the passage's room or the nearest monster, possible traps or not, instead of waiting for the hour to run out."),
+        ]),
         new("0.1.43", "A trap map of our own", [
             new(NoteKind.Added, "When Palantir has no full trap map, the plugin adds the spots where players set off a trap in the shared recordings, 472 so far, "
                 + "and passes them on to VBM. Connecting Palantir to its shared map is still much better: the chat tells you when it isn't."),
