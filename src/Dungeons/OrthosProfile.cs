@@ -29,6 +29,7 @@ public sealed class OrthosProfile : IDungeonProfile
 
     // From 31 a party KO save can't go on, and the monsters' area attacks kill (Console Games Wiki).
     public int DeepFloor => 31;
+    public int PairsApartFrom => 1;
     public int AreasKillFrom => 31;
 
     // Floor 1 starts at 81, the dungeon syncs to 90.
