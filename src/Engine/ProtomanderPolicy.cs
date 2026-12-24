@@ -73,9 +73,10 @@ public static class ProtomanderPolicy
             return (Pomander.Storms, $"{c.Aggro} enemies on us and no Witching: Storms");
 
         // The set's hour running out: the dreadnaught one-shots the kills the Pylon still wants. Only healthy (no
-        // healing while transformed), with the Pylon still closed, a fight on and no hoard to dig up first.
+        // healing while transformed), with the Pylon still closed, a fight on and no hoard to dig up first. The last one is
+        // kept for emergencies until 25 minutes are left.
         if (c.InCombat && title && c.RageForTime && !p.IsBossFloor && !p.PassageActive && c.Aggro >= 1 && !c.HoardAhead
-            && c.HpRatio >= 0.6f && dreadWorks && Fresh(Pomander.Dread))
+            && c.HpRatio >= 0.6f && dreadWorks && Fresh(Pomander.Dread) && (c.HourEnding || p.Count(Pomander.Dread) >= 2))
             return (Pomander.Dread, "the set's clock is running out: Dread for the kills");
         // A DPS with a spare one and monsters around, early in the floor's kills: at three, the next one stays in its coffer. The last one is
         // kept for the clock and for emergencies.

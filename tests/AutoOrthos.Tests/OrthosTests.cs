@@ -261,19 +261,23 @@ public class ProtomanderPolicyTests
         var c = With(Ctx(45), (Pomander.Dread, 1));
         c.InCombat = true;
         c.Aggro = 1;
-        c.RageForTime = true;
+        c.RageForTime = c.HourEnding = true;
         c.KnockbackPenalty = true;
         Assert.Null(Pick(c));
     }
 
-    [Fact]
-    public void DreadWhenTheClockRunsOut()
+    [Theory]
+    [InlineData(1, true, true)]
+    [InlineData(1, false, false)] // behind schedule early in the hour: the last one is for an emergency
+    [InlineData(2, false, true)]
+    public void DreadWhenTheClockRunsOut(int count, bool hourEnding, bool used)
     {
-        var c = With(Ctx(45), (Pomander.Dread, 1));
+        var c = With(Ctx(45), (Pomander.Dread, count));
         c.InCombat = true;
         c.Aggro = 1;
         c.RageForTime = true;
-        Assert.Equal(Pomander.Dread, Pick(c));
+        c.HourEnding = hourEnding;
+        Assert.Equal(used ? Pomander.Dread : null, Pick(c));
     }
 
     [Theory]

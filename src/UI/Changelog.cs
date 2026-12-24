@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.32", "Keep the last Dread", [
+            new(NoteKind.Fixed, "The last Protomander of Dread is no longer spent to catch up on time early in a set: it's kept for an emergency "
+                + "until 25 minutes are left."),
+            new(NoteKind.Improved, "Tanks and melee stun the Orthos Spriggan's Haste (floors 42-45), after which it hits far harder."),
+            new(NoteKind.Improved, "Monsters asleep on the way to the Pylon are still pulled one at a time when the run is only a little behind schedule."),
+        ]),
         new("0.1.31", "Nothing spent twice", [
             new(NoteKind.Fixed, "A boss is no longer fought as a dreadnaught when a Protomander of Dread from the floor before is still "
                 + "running: it did next to no damage there and couldn't drink potions."),
