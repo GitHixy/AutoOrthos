@@ -22,7 +22,9 @@ public class InstantPotionTests
     [InlineData(0, false, 0f)]
     [InlineData(2, true, 0f)]
     [InlineData(2, false, 0.5f)]
-    [InlineData(3, true, 0.7f)]
-    public void BetweenFightsTheReserveStaysUnlessHpDoesNotComeBack(int inBag, bool regenerates, float line)
+    [InlineData(3, false, 0.7f)]
+    [InlineData(9, true, 0f)]
+    [InlineData(10, true, 0.7f)]
+    public void BetweenFightsOnlyWithPlentyUnlessHpDoesNotComeBack(int inBag, bool regenerates, float line)
         => Assert.Equal(line, InstantPotionRule.RestLine(inBag, regenerates));
 }
