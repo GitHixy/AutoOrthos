@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.42", "Not looking? Go", [
+            new(NoteKind.Improved, "A Dread Beast patrolling in front of the open Pylon is watched from a safe distance, and passed once it looks the other way or walks off. "
+                + "Before, the plugin gave up waiting after two minutes and walked into it. Tested on recorded positions, not yet seen in a run: tell us how it goes."),
+            new(NoteKind.Fixed, "The Orthos Acheron's Quake: the run out of its range starts at once. More than a second went on looking for the way, enough to die 1 yalm short."),
+            new(NoteKind.Improved, "A monster that shrugs off a first stun gets no more, whatever the monster list says. The stun is kept for others."),
+            new(NoteKind.Fixed, "The warning about a missing trap map also comes when Palantir knows only a few dozen spots: the shared map has about 200 or more."),
+        ]),
         new("0.1.41", "What gets in the way", [
             new(NoteKind.Added, "Damage dealers are told at Start when they have too few Orthos Potions for a boss. In the shared recordings of floor 10 every win used "
                 + "three or more, and every death had none. Tanks get past it without, up to floor 30, which gives the fragments to trade for them."),
