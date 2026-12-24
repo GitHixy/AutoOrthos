@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.33", "Around the Dread Beast", [
+            new(NoteKind.Fixed, "A walk to the Pylon no longer passes right by a Dread Beast when there's no Protomander of Storms: it goes to another room "
+                + "and tries again once the beast has moved on. Only when the beast stays there for a long time does it go past."),
+            new(NoteKind.Fixed, "No more walking back and forth when what's left to fight is behind a Dread Beast."),
+            new(NoteKind.Fixed, "A floor could go missing from the run history when its file was being read at that moment."),
+        ]),
         new("0.1.32", "Keep the last Dread", [
             new(NoteKind.Fixed, "The last Protomander of Dread is no longer spent to catch up on time early in a set: it's kept for an emergency "
                 + "until 25 minutes are left."),
