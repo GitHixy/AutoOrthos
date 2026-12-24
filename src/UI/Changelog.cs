@@ -8,6 +8,14 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.31", "Nothing spent twice", [
+            new(NoteKind.Fixed, "A boss is no longer fought as a dreadnaught when a Protomander of Dread from the floor before is still "
+                + "running: it did next to no damage there and couldn't drink potions."),
+            new(NoteKind.Improved, "Once everything on you is transformed by a Protomander of Witching, no Steel, Storms or Dread is spent on it as well."),
+            new(NoteKind.Improved, "With a single monster on you, the emergency Storms and Dread wait until HP is under 40%."),
+            new(NoteKind.Improved, "Between fights a Hyper-Potion is drunk only with ten or more in the bag, or where HP doesn't come back "
+                + "on its own. The rest are kept for fights."),
+        ]),
         new("0.1.30", "Never two at once", [
             new(NoteKind.Improved, "Jobs other than tanks pull pairs apart too, not just groups of three. In recorded floors, having two monsters on you at once "
                 + "was several times deadlier than having one."),
