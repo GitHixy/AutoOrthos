@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.43", "A trap map of our own", [
+            new(NoteKind.Added, "When Palantir has no full trap map, the plugin adds the spots where players set off a trap in the shared recordings, 472 so far, "
+                + "and passes them on to VBM. Connecting Palantir to its shared map is still much better: the chat tells you when it isn't."),
+        ]),
         new("0.1.42", "Not looking? Go", [
             new(NoteKind.Improved, "A Dread Beast patrolling in front of the open Pylon is watched from a safe distance, and passed once it looks the other way or walks off. "
                 + "Before, the plugin gave up waiting after two minutes and walked into it. Tested on recorded positions, not yet seen in a run: tell us how it goes."),
