@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.40", "Do you see the traps?", [
+            new(NoteKind.Added, "A message in the chat when Palantir has no trap map to give: without it, known traps can't be avoided. It says what to check. "
+                + "Nearly every harmful trap in the shared recordings was on a spot Palantir's map has."),
+            new(NoteKind.Changed, "The floor reports also say how many trap spots Palantir knows, to find out why some installations step on far more traps than others."),
+        ]),
         new("0.1.39", "Stand still and shoot", [
             new(NoteKind.Fixed, "Pulling a monster out of a group from range, casters, healers and ranged jobs kept walking into the group. They now really stand "
                 + "still until the shot has landed."),
