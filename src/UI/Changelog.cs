@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.27", "One at a time", [
+            new(NoteKind.Fixed, "With two or more monsters asleep right by the open Pylon, jobs other than tanks pull them one at a time before stepping on. "
+                + "It used to wake them all at once."),
+            new(NoteKind.Fixed, "Too close to a group to pull one monster out of it, you step back to where it can be done instead of walking into all of them."),
+            new(NoteKind.Improved, "Fight recordings also hold the hits you take and the skills and items you use. Still no names and no other players, "
+                + "and \"Share fight recordings\" in Settings turns them off."),
+        ]),
         new("0.1.26", "Let sleeping beasts lie", [
             new(NoteKind.Fixed, "Dread Beasts: you turn away from one before it notices you, or back off until it has moved on. Exploring used to walk right "
                 + "up to them, and nobody survived it."),
