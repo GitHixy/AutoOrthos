@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.37", "Mind the Dread Beast behind you", [
+            new(NoteKind.Fixed, "Ranged jobs, casters and healers no longer back up into a Dread Beast while fighting something else: the fight turns round as soon as "
+                + "one is in sight, 25 yalms away."),
+            new(NoteKind.Fixed, "Turning away from sleeping monsters stopped working while the monsters on you were transformed by a Protomander of Witching."),
+            new(NoteKind.Fixed, "A death to a Dread Beast is put down to it, not to another monster of that fight."),
+        ]),
         new("0.1.36", "Always fight back", [
             new(NoteKind.Fixed, "After looking for monsters in vain, VBM could stay paused: you then stood in a fight without attacking until the floor ended. "
                 + "It's now always switched back on, and never left paused in a fight."),
