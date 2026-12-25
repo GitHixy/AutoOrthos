@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.50", "EchoAI starts watching", [
+            new(NoteKind.Added, "EchoAI, the plugin's own model: in every fight the overlay shows how likely your HP is to fall under 30% in the next ten seconds, why, and how its warnings turned out. It runs on your PC and for now only watches. The fight recordings you share train it, and the plan is to let it make decisions; Settings turn sharing off."),
+            new(NoteKind.Improved, "Amnesia: Serenity is used in a fight too. With the exit open the last one is kept for a later floor."),
+            new(NoteKind.Improved, "Resting after a fight: more kinds of bleeding and burning are recognised, and a regen potion is drunk at once."),
+            new(NoteKind.Improved, "Coffers left for the traps around them are tried again after a Safety or a Sight."),
+            new(NoteKind.Changed, "Floor reports also say which protomanders and demiclones you held when the floor began."),
+        ]),
         new("0.1.49", "Demiclones at last", [
             new(NoteKind.Added, "Demiclones: the best one is called right before each boss. With all three held, the weakest goes to an ordinary floor, so silver coffers are opened again."),
             new(NoteKind.Added, "Overlay: the three demiclone slots, and the one used on this floor."),
