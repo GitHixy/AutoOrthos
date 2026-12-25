@@ -73,5 +73,9 @@ public sealed unsafe partial class Runner
 
     private partial bool DungeonHoldsFocus() => false;
 
+    private partial (int Slot, string Why)? DecideStone(StoneMoment m) => DemiclonePolicy.Decide(Snap.Stones, m);
+
+    private static partial string StoneName(byte stone) => DemiclonePolicy.Name(stone);
+
     private partial void ResetDungeonFloor() { }
 }
