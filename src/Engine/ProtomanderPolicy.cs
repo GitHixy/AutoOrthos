@@ -111,7 +111,7 @@ public static class ProtomanderPolicy
         // ------------------------------------------------------------ cures
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
-        if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && c.Amnesia)
+        if (cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.CureAmnesia)
             return (Pomander.Serenity, "Amnesia: no abilities");
         // Other bad enchantments, and Gloom from 71, only from a stack of two: the last one is kept for a no-items floor.
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= (p.PassageActive ? 3 : 2)
