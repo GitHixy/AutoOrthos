@@ -26,10 +26,24 @@ public class OrthosProfileTests
     [InlineData(10, true)]
     [InlineData(90, true)]
     [InlineData(99, true)]
-    [InlineData(100, false)]
+    [InlineData(100, true)]
     [InlineData(95, false)]
     [InlineData(1, false)]
     public void BossFloors(int floor, bool boss) => Assert.Equal(boss, P.IsBossFloor(floor));
+
+    // Excalibur falls on 99, but the climb is only over at floor 100's exit: leaving from 99 would lose it.
+    [Theory]
+    [InlineData(90, true)]
+    [InlineData(99, false)]
+    [InlineData(100, true)]
+    public void OnlyTheTenthFloorBanksASet(int floor, bool banks) => Assert.Equal(banks, AutoPalace.Engine.SetEnd.Banks(floor));
+
+    [Theory]
+    [InlineData(85, 90)]
+    [InlineData(91, 99)]
+    [InlineData(99, 99)]
+    [InlineData(100, 100)]
+    public void TheBossAhead(int floor, int boss) => Assert.Equal(boss, AutoPalace.Engine.SetEnd.BossFloor(floor, P.IsBossFloor));
 
     [Theory]
     [InlineData(20u, Pomander.Lethargy)]

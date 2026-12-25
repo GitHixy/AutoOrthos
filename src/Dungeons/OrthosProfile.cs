@@ -36,8 +36,8 @@ public sealed class OrthosProfile : IDungeonProfile
     public int LevelCap => 90;
     public int WantedLevel(int floor) => Math.Min(90, 81 + (floor + 2) / 3);
 
-    // A boss every ten floors to 90, then Excalibur on 99 (the last set has its boss at the end).
-    public bool IsBossFloor(int floor) => floor is > 0 and <= 90 && floor % 10 == 0 || floor == 99;
+    // A boss every ten floors to 90, then Excalibur on 99: 100 is the way out.
+    public bool IsBossFloor(int floor) => floor > 0 && floor % 10 == 0 || floor == 99;
     public int Bracket(int floor) => floor <= 0 ? 0 : Math.Clamp((floor - 1) / 10, 0, 9);
 
     public string EntryPlace => "Mor Dhona";
@@ -60,6 +60,8 @@ public sealed class OrthosProfile : IDungeonProfile
     public string PassageName => "Pylon";
     public Vector2 RoomPitch => new(64f, 64f); // fitted on the Pylons seen on floors 1-50
     public uint BossExitObject => 2013286; // Pylon of Return
+    // The dungeon's last floor is one way down to the exit.
+    public Vector3 LastFloorEnd => new(0f, -696f, 6f);
     public uint LobbyExitObject => 2013290;
     // Coffers and the hoard use the same objects in every deep dungeon (VBM's AutoClear).
     public uint SilverCoffer => 2007357;
