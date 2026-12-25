@@ -27,4 +27,12 @@ public class InstantPotionTests
     [InlineData(10, true, 0.7f)]
     public void BetweenFightsOnlyWithPlentyUnlessHpDoesNotComeBack(int inBag, bool regenerates, float line)
         => Assert.Equal(line, InstantPotionRule.RestLine(inBag, regenerates));
+
+    [Theory]
+    [InlineData(458, 0f, true)]
+    [InlineData(458, 4f, true)]
+    [InlineData(458, 40f, false)]
+    [InlineData(0, 0f, false)]
+    public void At_rest_one_about_to_be_ready_is_waited_for(int inBag, float readyIn, bool waits)
+        => Assert.Equal(waits, InstantPotionRule.WaitAtRest(inBag, readyIn));
 }
