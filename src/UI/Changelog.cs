@@ -8,6 +8,27 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.49", "Demiclones at last", [
+            new(NoteKind.Added, "Demiclones: the best one is called right before each boss. With all three held, the weakest goes to an ordinary floor, so silver coffers are opened again."),
+            new(NoteKind.Added, "Overlay: the three demiclone slots, and the one used on this floor."),
+            new(NoteKind.Fixed, "Under Lethargy casts take three times as long, and the bot left them at once. Now it keeps hitting and leaves near the end; defensives and potions wait too."),
+            new(NoteKind.Fixed, "Two Acherons in the same fight: each one's blast held the interrupt back for the other's, so it never went out."),
+            new(NoteKind.Fixed, "Demiclones are called a moment after the last action, or the game ignored it."),
+            new(NoteKind.Improved, "Coffers: once the monsters are gone, the coffers left in a cleared room are opened when the set has time for them, not only when the floor does."),
+            new(NoteKind.Added, "A trap map made by all players: every trap shown by Sight or stepped on is shared, and downloaded again every few hours."),
+            new(NoteKind.Fixed, "The last floor is walked to its exit. Before, the bot left as soon as the last boss was down, which could have cost the title."),
+            new(NoteKind.Fixed, "Stuns that were chosen but never went out."),
+            new(NoteKind.Fixed, "Turned into an owlet or a toad by a trap with two or more monsters on you, the bot runs until it wears off instead of standing there. It also no longer wastes its tries at pomanders meanwhile."),
+            new(NoteKind.Fixed, "Getting close to a monster to dodge a donut attack (the Dragon's Voice) goes round the known traps, like the other dodges."),
+            new(NoteKind.Fixed, "Tanks interrupt a blast that fills the room before running from it, and step up to 6 yalms to reach the monster."),
+            new(NoteKind.Fixed, "Interrupts and stuns the game dropped without a word are asked for again."),
+            new(NoteKind.Fixed, "Walking a monster away from its sleeping neighbours no longer crosses a known trap on the first few steps."),
+            new(NoteKind.Fixed, "The invulnerability isn't spent on a cast that was blamed for a death but has never done any damage. Casts are only remembered as deadly when they really were."),
+            new(NoteKind.Improved, "Still losing health to poison, bleeding or burns after a fight: a regen potion at once, instead of resting against it."),
+            new(NoteKind.Improved, "Silver coffers beside the exit wait for 85% health, as some of them blow up."),
+            new(NoteKind.Improved, "The second Serenity is kept for the next floors when the exit is already open."),
+            new(NoteKind.Improved, "A tank on floors nobody knows yet takes no more monsters at once than on the floors before."),
+        ]),
         new("0.1.48", "Deep tank packs stay careful", [
             new(NoteKind.Changed, "Tanks on the deep floors (Palace from 101, Orthos from 31): where all players' packs lose more than 4% of the floors, "
                 + "a pack is only taken with the big defensives ready, or one of them and potions to spare."),
