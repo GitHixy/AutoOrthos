@@ -81,7 +81,7 @@ public sealed class OrthosProfile : IDungeonProfile
     // The synthesis node next to Khatun runs the exchange from a talk script: its shop has no name of its own.
     public string PotionMenuEntry => "Exchange artifacts";
     // One fragment per potion and one fragment per floor-30 clear: few to buy with, so none are required to start.
-    public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (5, 0, 20);
+    public (int WarnBelow, int Required, int BuyUpTo) PotionDefaults => (20, 0, 20);
     // Coffers hold no potions here, only the fragments they're bought with.
     public bool PotionsDrop => false;
     public bool SilverHoldsStones => true;
