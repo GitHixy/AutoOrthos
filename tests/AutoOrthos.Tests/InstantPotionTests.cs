@@ -35,4 +35,12 @@ public class InstantPotionTests
     [InlineData(0, 0f, false)]
     public void At_rest_one_about_to_be_ready_is_waited_for(int inBag, float readyIn, bool waits)
         => Assert.Equal(waits, InstantPotionRule.WaitAtRest(inBag, readyIn));
+
+    [Theory]
+    [InlineData(true, 0.59f, true)]
+    [InlineData(true, 0.5f, true)]
+    [InlineData(true, 0.65f, false)]
+    [InlineData(false, 0.65f, true)]
+    public void ABoughtPotionBeforeTheNextFightOnlyWhenLow(bool scarce, float hp, bool drunk)
+        => Assert.Equal(drunk, InstantPotionRule.RestOnTheOther(scarce, hp));
 }
