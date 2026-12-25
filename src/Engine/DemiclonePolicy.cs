@@ -14,14 +14,6 @@ public static class DemiclonePolicy
     /// <summary>Best at a boss first: the Onion Knight hits hardest and heals us when low, Unei hits least.</summary>
     private static readonly byte[] ByDamage = [OnionKnight, Doga, Unei];
 
-    public static string Name(byte stone) => stone switch
-    {
-        Unei => "Unei Demiclone",
-        Doga => "Doga Demiclone",
-        OnionKnight => "Onion Knight Demiclone",
-        _ => $"demiclone {stone}",
-    };
-
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which demiclone each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)

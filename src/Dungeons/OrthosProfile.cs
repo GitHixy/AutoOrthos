@@ -112,6 +112,15 @@ public sealed class OrthosProfile : IDungeonProfile
 
     public string ItemName(Pomander item) => item == Pomander.None ? "none" : $"Protomander of {item}";
 
+    public string StoneWord => "demiclone";
+    public (string Name, string What) Stone(byte stone) => stone switch
+    {
+        Engine.DemiclonePolicy.Unei => ("Unei", "a white mage: heals and shields us, damage over time"),
+        Engine.DemiclonePolicy.Doga => ("Doga", "a black mage: big spells, and turns monsters to stone for a few seconds"),
+        Engine.DemiclonePolicy.OnionKnight => ("Onion Knight", "the hardest hitter, heals us when low"),
+        _ => ($"Demiclone {stone}", "fights beside us until the next floor"),
+    };
+
     public (int Floor, string Name)[] Bosses { get; } =
     [
         (10, "Gancanagh"), (20, "Cloning Node"), (30, "Tiamat's Clone"), (40, "Twintania's Clone"),
