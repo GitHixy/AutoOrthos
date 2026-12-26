@@ -114,6 +114,8 @@ public sealed class OrthosProfile : IDungeonProfile
     public string ItemName(Pomander item) => item == Pomander.None ? "none" : $"Protomander of {item}";
 
     public string StoneWord => "demiclone";
+    // Onion Knight, Doga, Unei.
+    public uint[] Allies { get; } = [12319, 12320, 12321];
     public (string Name, string What) Stone(byte stone) => stone switch
     {
         Engine.DemiclonePolicy.Unei => ("Unei", "a white mage: heals and shields us, damage over time"),

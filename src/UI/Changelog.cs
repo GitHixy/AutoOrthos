@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.55", "Safer bosses", [
+            new(NoteKind.Fixed, "Bosses: tanks and melee no longer hold on to the boss for too long before moving to safety."),
+            new(NoteKind.Improved, "Getting behind a monster no longer leads into another one's attack."),
+            new(NoteKind.Fixed, "Circles that fall on the ground are left by their own middle, not the caster's."),
+            new(NoteKind.Fixed, "The ally called by a demiclone is no longer counted as a monster, and nothing is learned from its spells."),
+        ]),
         new("0.1.54", "Better dodges, safer tanks", [
             new(NoteKind.Fixed, "Tanks use their upgraded defensives past level 82 and 92."),
             new(NoteKind.Fixed, "Warriors no longer leap over a possible trap with Primal Rend."),
