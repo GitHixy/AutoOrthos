@@ -413,6 +413,7 @@ public class LineOfSightTests
     [InlineData("huge pointblank AoE; can be interrupted or LoSed", true, true)]
     [InlineData("huge pointblank AoE; can be LoSed", false, false)]
     [InlineData("untelegraphed AoE; can be interrupted", true, false)]
+    [InlineData("untelegraphed huge pointblank AoE; inflicts temporary misdirection (6s). Can be interrupted", true, true)]
     public void TheInterruptIsKeptForARoomWideBlast(string note, bool interruptible, bool kept)
         => Assert.Equal(kept, new BeastAbility { Note = note, Warning = "other", Interruptible = interruptible }.KeepsInterrupt);
 }
