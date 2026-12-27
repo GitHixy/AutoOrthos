@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.75", "Not when you're nearly out", [
+            new(NoteKind.Fixed, "Tanks: an attack to run or hide from (the Orthos Kelpie's Bloody Puddle, the Heavenly Naga's Baleful Roar) used the invulnerability two seconds before it landed, even when you were about to get out of it. Now it's kept if you get there in time. Reported by a player."),
+        ]),
         new("0.1.74", "Turbine", [
             new(NoteKind.Fixed, "Twintania's Clone (floor 40), Turbine: before the throw you went back and forth and were often thrown into a Biting Wind. Now you stand still where the throw lands clear of them, whenever there's such a spot. Reported by a player."),
         ]),
