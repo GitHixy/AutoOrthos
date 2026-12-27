@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.74", "Turbine", [
+            new(NoteKind.Fixed, "Twintania's Clone (floor 40), Turbine: before the throw you went back and forth and were often thrown into a Biting Wind. Now you stand still where the throw lands clear of them, whenever there's such a spot. Reported by a player."),
+        ]),
         new("0.1.73", "Eyes on the target", [
             new(NoteKind.Fixed, "Every job but the tanks: skills that hit several monsters could go off at two sleeping ones up to 25 yalms away instead of at the target, and wake both. Machinist above all, with Checkmate and Double Check. Off the boss floors they now always go at the target."),
             new(NoteKind.Fixed, "Every job but the tanks: in a fight with one monster, a dodge could bring a sleeping one closer, and the next shot went to it. Now the target stays the same until it's dead."),
