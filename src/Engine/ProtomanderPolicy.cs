@@ -162,6 +162,8 @@ public static class ProtomanderPolicy
                     return (x, "Deep floor: a spare one for the packs");
 
         // ------------------------------------------------------------ the clock
+        if (c.LastStrengthNow)
+            return (Pomander.Strength, "Seven minutes left in the set: it lasts to the end");
         if (title && c.SetLate && !p.IsBossFloor && Spare(Pomander.Strength)
             && !Lasts(Pomander.Strength) && p.Count(Pomander.Strength) >= 2)
             return (Pomander.Strength, "Catching up on the set clock");
