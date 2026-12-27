@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.66", "A card, not a window", [
+            new(NoteKind.Improved, "What's new after an update is now a small card in the bottom right corner that leaves by itself, never in a fight. Settings, After an update: the card, the full window, or nothing. Suggested by a player."),
+            new(NoteKind.Fixed, "With a required plugin missing, the main window opened at every login. Now the card says which one, and the window opens only if you ask."),
+            new(NoteKind.Improved, "An attack that throws you or draws you in, with a known or possible trap on the way: Arm's Length or Surecast goes up just before it lands, if ready."),
+        ]),
         new("0.1.65", "Out first, then the pomander", [
             new(NoteKind.Fixed, "Using a protomander roots you for about a second and a half, and it could happen in the middle of a dodge, with the attack about to land. Now it waits until you're out. Reported by a player."),
             new(NoteKind.Fixed, "Dread taken as a last resort was dropped a second later under 40% HP, for nothing. In a fight it now stays until 25%, and hard hits are still dodged while transformed."),
