@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.72", "Your run, continued", [
+            new(NoteKind.Added, "Continue a solo run you started yourself: in the main window, pick its floor and save slot and it becomes the title run. Suggested by a player."),
+            new(NoteKind.Fixed, "Started inside a run of yours, the plugin began a new attempt after the set and could reset a save slot. Now it stops there and leaves both saves alone."),
+            new(NoteKind.Fixed, "A Protomander of Steel was used for low HP with the last monster already dying. Now it's kept when the fight is about to end, unless HP is under 25%. Reported by a player."),
+        ]),
         new("0.1.71", "Clear the way out", [
             new(NoteKind.Improved, "With the way out open past a Dread Beast and others asleep on every way there, it now pulls those out from range, one at a time, and fights them away from the beast. Suggested by a player."),
         ]),
