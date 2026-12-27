@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.68", "No coffer left behind", [
+            new(NoteKind.Fixed, "Every job but the tanks: with one coffer left alone because monsters sleep around it, the free ones nearby were left too. Now they're opened."),
+            new(NoteKind.Fixed, "Machinist: Checkmate, Double Check and Ricochet splash around the target and woke who slept next to it. They wait until nobody does."),
+        ]),
         new("0.1.67", "The Warrior's big hits", [
             new(NoteKind.Fixed, "Warrior: Primal Rend was kept to its last seconds, so off the bosses it was lost about half the time, and Primal Ruination with it. Now they go as soon as they're ready next to the target, still never over a possible trap or under an attack about to land."),
         ]),
