@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.71", "Clear the way out", [
+            new(NoteKind.Improved, "With the way out open past a Dread Beast and others asleep on every way there, it now pulls those out from range, one at a time, and fights them away from the beast. Suggested by a player."),
+        ]),
         new("0.1.70", "Watch, then walk", [
             new(NoteKind.Fixed, "With the way out open and a Dread Beast in between, rooms away, it ran back and forth between two rooms. Now it stands back, watches the beast and goes round it once it looks away, on a path that wakes nobody else. Reported by a player."),
         ]),
