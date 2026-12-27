@@ -62,6 +62,8 @@ public static class ProtomanderPolicy
             return (Pomander.Storms, $"{c.Aggro} enemies on us: a spare Storms");
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15))
             return (Pomander.Witching, $"{c.Aggro} enemies on us");
+        if (cfg.PomanderEmergency && c.SpareWitching && WitchingReady() && c.SinceStorms >= TimeSpan.FromSeconds(15))
+            return (Pomander.Witching, $"{c.Aggro} enemies on us: one of three Witchings");
         // No Witching for this pack: Lethargy cuts its attacks to a third (not its casts), and saves the Storms.
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !handled && !WitchingReady()
             && p.Floor >= 21 && Fresh(Pomander.Lethargy))

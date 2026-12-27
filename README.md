@@ -27,7 +27,7 @@ It shares its core with [AutoPalace](https://github.com/GitHixy/AutoPalace) (Pal
 | Plugin | Why |
 | --- | --- |
 | **BossMod (VBM)** | Fights, dodges and explores each floor, with its Deep Dungeon AI and a module for each of the ten Orthos bosses. |
-| **vnavmesh** | Walks to Khatun and the synthesis node in Mor Dhona, and around boss arenas. |
+| **Mapping the Realm** (2.0 or later) | Walks to Khatun and the synthesis node in Mor Dhona, around boss arenas, and every route AutoOrthos plans on the floors. It takes the place of vnavmesh: turn that one off. If you only have vnavmesh, that still works. Repository: `https://love.puni.sh/ment.json` |
 | **Palantir** | Known trap locations, so VBM and the bot's own walks steer around them. |
 
 Eureka Orthos needs *Delve into Myth* (level 81, after floor 50 of the Palace of the Dead).
