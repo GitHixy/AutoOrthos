@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.70", "Watch, then walk", [
+            new(NoteKind.Fixed, "With the way out open and a Dread Beast in between, rooms away, it ran back and forth between two rooms. Now it stands back, watches the beast and goes round it once it looks away, on a path that wakes nobody else. Reported by a player."),
+        ]),
         new("0.1.69", "Let them sleep", [
             new(NoteKind.Fixed, "Machinist: a skill that splashes could still wake a monster next to the target: the hold came late and ended as the target walked away. Now it covers everything on you and lasts 2 seconds longer."),
         ]),
