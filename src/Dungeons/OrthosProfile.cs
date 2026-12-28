@@ -76,6 +76,9 @@ public sealed class OrthosProfile : IDungeonProfile
         [31467] = new(15f, 20f, new Dictionary<uint, float> { [0x3D1E] = 5.5f, [0x1E8910] = 2f }),
     };
 
+    // Twintania's Clone: Twister, and Twisting Dive, which leaves one too. Touching it kills whatever the HP.
+    public BossTwister? Twister { get; } = new([31468, 31471], new(-600f, 0f, -300f), 20f, new Dictionary<uint, float> { [0x3D1E] = 5.5f, [0x1E8910] = 2.5f });
+
     public uint PotionItem => 38944;
     public string PotionName => "Orthos Potion";
     // The synthesis node next to Khatun runs the exchange from a talk script: its shop has no name of its own.
