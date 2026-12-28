@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.95", "Tanks and crowded rooms", [
+            new(NoteKind.Improved, "Tanks from floor 51: with three or more other monsters within 18 yalms, one is pulled out from range and fought away from the rest, instead of "
+                + "in the middle of them. If a fight starts there, the tank backs away the way it came. Packs stay as they were. Reported by a player."),
+            new(NoteKind.Fixed, "Tanks taking packs: after pulling a mimic from range, they now back away from the others with it."),
+        ]),
         new("0.1.94", "Coffers, mimics and altered rooms", [
             new(NoteKind.Improved, "Mimics are pulled one at a time from range when others sleep next to them, by tanks too. Reported by a player."),
             new(NoteKind.Fixed, "With three of a protomander held, a coffer's one was sometimes left behind after VBM used one to make room, or for the next fight. Now that coffer comes first. Reported by a player."),

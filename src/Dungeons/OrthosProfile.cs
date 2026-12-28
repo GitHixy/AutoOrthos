@@ -88,6 +88,7 @@ public sealed class OrthosProfile : IDungeonProfile
     // Coffers hold no potions here, only the fragments they're bought with.
     public bool PotionsDrop => false;
     public bool SilverHoldsStones => true;
+    public int TankCrowdsFrom => 51;
     // What the coffers do hold: Hyper-Potions, an instant heal.
     public uint InstantPotionItem => 38956;
     public string InstantPotionName => "Hyper-Potion";
