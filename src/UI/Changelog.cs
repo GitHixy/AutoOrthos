@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.97", "Tanks let monsters sleep", [
+            new(NoteKind.Fixed, "Tanks: Reprisal no longer goes off with a monster asleep in its reach, which it woke up. Area attacks wait too while two or more sleep in reach. Reported by a player."),
+            new(NoteKind.Fixed, "Dread was dropped the moment it took effect when HP was already under 25%. With three or more monsters on you it now stays for at least 5 seconds."),
+        ]),
         new("0.1.96", "Twintania's Twisters", [
             new(NoteKind.Fixed, "Twintania's Clone (floor 40): after stepping away from a Twister, the character could walk straight back into it to return next to the boss, and die "
                 + "from full HP. Now it stays where it stepped until the Twister is gone, and goes on attacking from there. Reported by a player."),
