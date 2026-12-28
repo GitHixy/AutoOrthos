@@ -110,6 +110,15 @@ public static class ProtomanderPolicy
                 return (Pomander.Dread, $"HP {c.HpRatio:P0} with {c.Aggro} on us: Dread to end it");
         }
 
+        // ------------------------------------------------------------ Auto-heal Penalty
+        // Monsters out of combat stay at a few HP there: one Storms makes every kill of the floor a hit. The last one stays for
+        // a Dread Beast. No Serenity on that floor: without the penalty they'd heal back up.
+        var stormsLasts = c.AutoHealPenalty && title && p.Floor >= 31 && !p.IsBossFloor;
+        if (stormsLasts && !c.InCombat && !p.PassageActive && p.PassageProgress <= SpareDreadUntil
+            && p.Count(Pomander.Storms) >= 2 && Fresh(Pomander.Storms))
+            return (Pomander.Storms, "Auto-heal Penalty: monsters won't heal back up");
+        var keepPenalty = stormsLasts && c.UsedThisFloor.Contains(Pomander.Storms);
+
         // ------------------------------------------------------------ cures
         if (cfg.PomanderPurity && c.Pox && Has(Pomander.Purity))
             return (Pomander.Purity, "Pox");
@@ -117,7 +126,7 @@ public static class ProtomanderPolicy
             return (Pomander.Serenity, "Amnesia: no abilities");
         // Other bad enchantments, and Gloom from 71, only from a stack of two: the last one is kept for a no-items floor.
         if (cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && p.Count(Pomander.Serenity) >= (p.PassageActive ? 3 : 2)
-            && (c.BadEnchantment || (p.Floor > 70 && c.Gloom)))
+            && !keepPenalty && (c.BadEnchantment || (p.Floor > 70 && c.Gloom)))
             return (Pomander.Serenity, "Bad floor enchantment");
 
         if (c.InCombat) return null;

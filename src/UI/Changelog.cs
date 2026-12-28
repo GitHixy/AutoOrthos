@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.92", "Storms on Auto-heal Penalty floors", [
+            new(NoteKind.Added, "Title runs from floor 31, floors with the Auto-heal Penalty: with two or more Storms held, one is used at the start. Monsters don't "
+                + "heal back up there, so every kill of the floor takes a hit or two. The last one is still kept for a Dread Beast. Suggested by a player."),
+            new(NoteKind.Fixed, "A dodge that started right after a protomander took the short pause it causes for a wall, and gave up the right way out. Reported by a player."),
+        ]),
         new("0.1.91", "Clemency, and coffers when late", [
             new(NoteKind.Added, "Paladin: Clemency in a fight, under 50% HP when no instant potion is about to be ready and under 35% in any case. Before, it was "
                 + "only cast between fights. Reported by a player."),

@@ -160,6 +160,21 @@ public class ProtomanderPolicyTests
     }
 
     [Theory]
+    [InlineData(68, 2, 0, false, Pomander.Storms)]
+    [InlineData(68, 1, 0, false, null)]         // the last one stays for a Dread Beast
+    [InlineData(68, 2, 8, false, null)]         // the Pylon is nearly open
+    [InlineData(68, 2, 0, true, null)]          // spent here already: no Serenity, they'd heal back up
+    [InlineData(25, 2, 0, false, Pomander.Serenity)]
+    public void AStormsLastsUnderAutoHealPenalty(int floor, int storms, int progress, bool used, Pomander? expected)
+    {
+        var c = With(Ctx(floor), (Pomander.Storms, storms), (Pomander.Serenity, floor == 25 || used ? 2 : 1));
+        c.AutoHealPenalty = c.BadEnchantment = true;
+        c.Palace.PassageProgress = progress;
+        if (used) c.UsedThisFloor.Add(Pomander.Storms);
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
     [InlineData(4, null)]                       // that pack is witched already
     [InlineData(40, Pomander.Storms)]
     public void NoStormsRightAfterAWitching(int secondsAgo, Pomander? expected)
