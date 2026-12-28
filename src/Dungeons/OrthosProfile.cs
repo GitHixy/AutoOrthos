@@ -77,7 +77,7 @@ public sealed class OrthosProfile : IDungeonProfile
     };
 
     // Twintania's Clone: Twister, and Twisting Dive, which leaves one too. Touching it kills whatever the HP.
-    public BossTwister? Twister { get; } = new([31468, 31471], new(-600f, 0f, -300f), 20f, new Dictionary<uint, float> { [0x3D1E] = 5.5f, [0x1E8910] = 2.5f });
+    public BossTwister? Twister { get; } = new([31468, 31471], 0x1E8910, new(-600f, 0f, -300f), 20f, new Dictionary<uint, float> { [0x3D1E] = 5.5f, [0x1E8910] = 2.5f });
 
     public uint PotionItem => 38944;
     public string PotionName => "Orthos Potion";

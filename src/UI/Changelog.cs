@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.96", "Twintania's Twisters", [
+            new(NoteKind.Fixed, "Twintania's Clone (floor 40): after stepping away from a Twister, the character could walk straight back into it to return next to the boss, and die "
+                + "from full HP. Now it stays where it stepped until the Twister is gone, and goes on attacking from there. Reported by a player."),
+        ]),
         new("0.1.95", "Tanks and crowded rooms", [
             new(NoteKind.Improved, "Tanks from floor 51: with three or more other monsters within 18 yalms, one is pulled out from range and fought away from the rest, instead of "
                 + "in the middle of them. If a fight starts there, the tank backs away the way it came. Packs stay as they were. Reported by a player."),
