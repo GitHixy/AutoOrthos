@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.90", "Demiclones kept for longer floors", [
+            new(NoteKind.Fixed, "A spare demiclone was sometimes called with the Pylon one kill from opening, and lost on leaving the floor. From 7 of 11 on "
+                + "the Pylon's count, when the next kill opens it more often than not, it's kept. Reported by a player."),
+        ]),
         new("0.1.89", "Gold coffers by the way out", [
             new(NoteKind.Fixed, "Title runs from floor 31: with the Pylon open, gold coffers more than about 5 yalms off the way were left behind, "
                 + "even with plenty of time in the set. Now they're opened with 5 minutes or more to spare, when nothing is asleep near them. Reported by a player."),

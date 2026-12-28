@@ -14,6 +14,12 @@ public static class DemiclonePolicy
     /// <summary>Best at a boss first: the Onion Knight hits hardest and heals us when low, Unei hits least.</summary>
     private static readonly byte[] ByDamage = [OnionKnight, Doga, Unei];
 
+    /// <summary>
+    /// From here on the next kill opens the way out more often than not (51 of 78 in the logs; 24 of 106 at the two steps before it),
+    /// and the demiclone goes with the floor.
+    /// </summary>
+    private const int NearlyOpen = 7;
+
     /// <summary>The slot to use now and why; null for none.</summary>
     /// <param name="stones">Which demiclone each slot holds, 0 for none.</param>
     public static (int Slot, string Why)? Decide(byte[] stones, StoneMoment m)
@@ -24,7 +30,7 @@ public static class DemiclonePolicy
         if (m.Boss) return (Slot(ByDamage), "the boss ahead");
 
         // The boss takes the best one: a floor only gets what's left over, and only with monsters still to kill.
-        if (held < 2 || m.PassageOpen || m.MonstersNear == 0 || m.Floor % 10 == 9) return null;
+        if (held < 2 || m.PassageOpen || m.PassageProgress >= NearlyOpen || m.MonstersNear == 0 || m.Floor % 10 == 9) return null;
         var least = Slot([.. ByDamage.Reverse()]);
         // With three held the silver coffers are left closed, aetherpool included.
         if (held == stones.Length) return (least, "three held: room for the silver coffers");

@@ -46,4 +46,12 @@ public class DemiclonePolicyTests
         Assert.Null(Slot([Onion, Unei, Doga], Floor(25, open: true)));
         Assert.Null(Slot([Onion, Unei, Doga], Floor(25, near: 0)));
     }
+
+    [Fact]
+    public void NotWithTheWayOutAboutToOpen()
+    {
+        Assert.Null(Slot([Doga, Doga, Doga], Floor(57, late: true) with { PassageProgress = 7 }));
+        Assert.Equal(0, Slot([Doga, Doga, Doga], Floor(57, late: true) with { PassageProgress = 6 }));
+        Assert.Equal(0, Slot([Doga, 0, 0], Floor(60, boss: true) with { PassageProgress = 11 }));
+    }
 }
