@@ -8,6 +8,9 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.98", "Short steps in boss fights", [
+            new(NoteKind.Fixed, "Boss fights: since the last few versions, short dodges made by the plugin could be cancelled as soon as they began."),
+        ]),
         new("0.1.97", "Tanks let monsters sleep", [
             new(NoteKind.Fixed, "Tanks: Reprisal no longer goes off with a monster asleep in its reach, which it woke up. Area attacks wait too while two or more sleep in reach. Reported by a player."),
             new(NoteKind.Fixed, "Dread was dropped the moment it took effect when HP was already under 25%. With three or more monsters on you it now stays for at least 5 seconds."),
