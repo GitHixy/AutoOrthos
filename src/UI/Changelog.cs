@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.93", "Protomanders used by VBM or by hand count", [
+            new(NoteKind.Fixed, "A protomander used by hand, or by VBM's own setting to make room for a coffer's, went unnoticed, and a second one could follow for nothing "
+                + "(an Intuition for a hoard already shown). Now it counts as used on that floor. Reported by a player."),
+        ]),
         new("0.1.92", "Storms on Auto-heal Penalty floors", [
             new(NoteKind.Added, "Title runs from floor 31, floors with the Auto-heal Penalty: with two or more Storms held, one is used at the start. Monsters don't "
                 + "heal back up there, so every kill of the floor takes a hit or two. The last one is still kept for a Dread Beast. Suggested by a player."),
