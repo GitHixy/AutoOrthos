@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.94", "Coffers, mimics and altered rooms", [
+            new(NoteKind.Improved, "Mimics are pulled one at a time from range when others sleep next to them, by tanks too. Reported by a player."),
+            new(NoteKind.Fixed, "With three of a protomander held, a coffer's one was sometimes left behind after VBM used one to make room, or for the next fight. Now that coffer comes first. Reported by a player."),
+            new(NoteKind.Improved, "The wait for a dead monster's kill to count is only for when the Pylon is close to opening."),
+            new(NoteKind.Improved, "Bug reports also carry the log lines from before the last death, unless the game was restarted since."),
+        ]),
         new("0.1.93", "Protomanders used by VBM or by hand count", [
             new(NoteKind.Fixed, "A protomander used by hand, or by VBM's own setting to make room for a coffer's, went unnoticed, and a second one could follow for nothing "
                 + "(an Intuition for a hoard already shown). Now it counts as used on that floor. Reported by a player."),
