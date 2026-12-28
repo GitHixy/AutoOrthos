@@ -123,7 +123,7 @@ public static class ProtomanderPolicy
         if (c.InCombat) return null;
 
         // Keep a Raising on us all the time: it stays until a KO uses it or the set ends.
-        if (title && !c.RaisingArmed && Fresh(Pomander.Raising))
+        if (cfg.PomanderRaisingOnBoss && title && !c.RaisingArmed && Fresh(Pomander.Raising))
             return (Pomander.Raising, "A second life ready");
 
         // ------------------------------------------------------------ boss floor, before the pull
