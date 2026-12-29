@@ -8,6 +8,13 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.108", "Corners, Pox and dodging", [
+            new(NoteKind.Fixed, "In a fight, a monster close enough to hit but out of sight behind a corner is walked around to. The character could stand there taking hits without fighting back."),
+            new(NoteKind.Fixed, "With Accursed Pox, HP doesn't come back by resting: the character no longer stops to wait for it, and uses potions instead."),
+            new(NoteKind.Fixed, "Ring-shaped attacks aimed at us on normal floors: the character goes to the safe middle at its real size, or out of the ring when that is closer."),
+            new(NoteKind.Improved, "Getting out of a cone takes the shortest way out, not always the monster's back, and never through the cone."),
+            new(NoteKind.Fixed, "BossMod could stop working while the next floor was loading, and the run stood still until it was reloaded."),
+        ]),
         new("0.1.107", "Dread Beasts and late silver", [
             new(NoteKind.Fixed, "Tanks no longer count a Dread Beast walking toward the fight as part of the pack: they move the fight away from it. Reported by a player."),
             new(NoteKind.Improved, "From floor 51, a silver coffer within 10 yalms is opened even when the set is late, with room for a demiclone and HP at 95% or more. Suggested by a player."),
