@@ -147,6 +147,20 @@ public class ProtomanderPolicyTests
     }
 
     [Theory]
+    [InlineData(2, false, false, true)]
+    [InlineData(0, false, false, false)]
+    [InlineData(2, true, false, false)]
+    [InlineData(2, false, true, false)]
+    public void AStormsInTheBagAnswersADreadBeast(int storms, bool blocked, bool refused, bool answer)
+        => Assert.Equal(answer, DreadBeastRule.Answer(storms, blocked, refused));
+
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(600, false)]   // spent ten minutes ago: the beast has healed
+    public void OnlyAStormsJustUsedIsWaitedFor(int seconds, bool wait)
+        => Assert.Equal(wait, DreadBeastRule.OnItsWay(TimeSpan.FromSeconds(seconds)));
+
+    [Theory]
     [InlineData(37, 5, 2, Pomander.Storms)]     // a spare one on a crowd: the Witching is saved
     [InlineData(37, 5, 1, Pomander.Witching)]   // the last Storms stays for a Dread Beast
     [InlineData(25, 5, 2, Pomander.Witching)]

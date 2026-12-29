@@ -38,7 +38,7 @@ public sealed unsafe partial class Runner
         // Already brought down (Storms, or a fight going well): nothing to do.
         if (beast.CurrentHp < beast.MaxHp / 10) return;
         // Storms went in moments ago: its HP is about to drop.
-        if (usedThisFloor.Contains(Pomander.Storms)) return;
+        if (pomanderLastUsed.TryGetValue(Pomander.Storms, out var used) && DreadBeastRule.OnItsWay(now - used)) return;
         if (InFight(beast) && Snap.Count(Pomander.Storms) > 0 && !GameActions.HasStatus(Ids.ItemPenalty))
         {
             if (UsePomanderTracked(Pomander.Storms, now))
@@ -67,7 +67,7 @@ public sealed unsafe partial class Runner
         => n.StatusList.Any(s => s.StatusId == DreadBeastAura) && n.CurrentHp >= n.MaxHp / 10;
 
     private partial bool NeverWakeHandled
-        => Snap.Count(Pomander.Storms) > 0 && !usedThisFloor.Contains(Pomander.Storms) && !GameActions.HasStatus(Ids.ItemPenalty);
+        => DreadBeastRule.Answer(Snap.Count(Pomander.Storms), GameActions.HasStatus(Ids.ItemPenalty), pomanderFailures.ContainsKey(Pomander.Storms));
 
     private partial string? DungeonMovementHold() => null;
 
