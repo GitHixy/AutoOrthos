@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.109", "Run time and coffers by the exit", [
+            new(NoteKind.Added, "The overlay shows how long the title run has taken so far, next to the floor. Only the time inside counts, not the breaks between sessions."),
+            new(NoteKind.Fixed, "A coffer next to the way out could be left behind without a way to it being looked for, when another coffer had just been given up. Reported by a player."),
+            new(NoteKind.Improved, "Viper, Reaper and Samurai use their ranged attack while they wait for a monster to come, or keep away from one on purpose. They used to stand there doing nothing."),
+        ]),
         new("0.1.108", "Corners, Pox and dodging", [
             new(NoteKind.Fixed, "In a fight, a monster close enough to hit but out of sight behind a corner is walked around to. The character could stand there taking hits without fighting back."),
             new(NoteKind.Fixed, "With Accursed Pox, HP doesn't come back by resting: the character no longer stops to wait for it, and uses potions instead."),
