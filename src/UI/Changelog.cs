@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.107", "Dread Beasts and late silver", [
+            new(NoteKind.Fixed, "Tanks no longer count a Dread Beast walking toward the fight as part of the pack: they move the fight away from it. Reported by a player."),
+            new(NoteKind.Improved, "From floor 51, a silver coffer within 10 yalms is opened even when the set is late, with room for a demiclone and HP at 95% or more. Suggested by a player."),
+        ]),
         new("0.1.106", "Twisters and Dread Beasts", [
             new(NoteKind.Fixed, "Twintania's Clone (floor 40): the character waited beside a Twister for 5 seconds and could then walk back into it, dying from full HP. Now it stays away until the Twister is gone. Reported by a player."),
             new(NoteKind.Fixed, "A Protomander of Storms used earlier on a floor no longer stops a second one from being used on a Dread Beast. With Storms in the bag, the character stood back from the beast for minutes, then died to it. Reported by a player."),
