@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.106", "Twisters and Dread Beasts", [
+            new(NoteKind.Fixed, "Twintania's Clone (floor 40): the character waited beside a Twister for 5 seconds and could then walk back into it, dying from full HP. Now it stays away until the Twister is gone. Reported by a player."),
+            new(NoteKind.Fixed, "A Protomander of Storms used earlier on a floor no longer stops a second one from being used on a Dread Beast. With Storms in the bag, the character stood back from the beast for minutes, then died to it. Reported by a player."),
+            new(NoteKind.Fixed, "Two or more monsters asleep halfway to the open exit are now pulled out from range one by one, like those right next to it. The character could walk past them and wake both. For damage dealers and healers, and tanks where they fight one at a time. Reported by a player."),
+        ]),
         new("0.1.105", "Steadier on the way out", [
             new(NoteKind.Fixed, "Going for a monster asleep on the way to the exit, it could pick it, drop it and pick it again several times a second. The one it chose now stays chosen."),
             new(NoteKind.Fixed, "Running into the same wall again with the exit already open, it now walks to the exit by itself the second time, and one possible trap on the way no longer stops it."),
