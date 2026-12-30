@@ -103,6 +103,12 @@ public sealed class OrthosProfile : IDungeonProfile
         Pomander.Lethargy, Pomander.Storms, Pomander.Intuition, Pomander.Raising, Pomander.Dread,
     ];
 
+    /// <summary>
+    /// Orthos Hoarhound: Abyssal Cry stuns, through an invulnerability too, and the bite that follows takes more than full HP. Three
+    /// cast one after the other.
+    /// </summary>
+    public uint[] DeadlyInThrees { get; } = [12164];
+
     public Pomander[] Transformations { get; } = [Pomander.Dread];
     public Pomander? KillTransformation => Pomander.Dread;
 

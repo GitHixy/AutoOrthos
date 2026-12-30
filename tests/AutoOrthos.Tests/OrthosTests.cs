@@ -174,6 +174,22 @@ public class ProtomanderPolicyTests
     }
 
     [Theory]
+    [InlineData(true, Pomander.Witching, Pomander.Witching)]
+    [InlineData(true, Pomander.Lethargy, Pomander.Lethargy)]
+    [InlineData(true, Pomander.Storms, Pomander.Storms)]
+    [InlineData(true, Pomander.Dread, Pomander.Dread)]
+    [InlineData(false, Pomander.Dread, null)]    // an ordinary pack of three is a tank's plan
+    [InlineData(false, Pomander.Witching, null)]
+    public void ThreeHoarhoundsAreWorthWhateverIsInTheBag(bool hoarhounds, Pomander held, Pomander? expected)
+    {
+        var c = With(Ctx(48), (held, 1));
+        c.InCombat = c.TankPacks = true;
+        c.Aggro = 3;
+        c.DeadlyThree = hoarhounds;
+        Assert.Equal(expected, Pick(c));
+    }
+
+    [Theory]
     [InlineData(68, 2, 0, false, Pomander.Storms)]
     [InlineData(68, 1, 0, false, null)]         // the last one stays for a Dread Beast
     [InlineData(68, 2, 8, false, null)]         // the Pylon is nearly open

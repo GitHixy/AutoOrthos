@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.114", "Three Hoarhounds", [
+            new(NoteKind.Improved, "Three Orthos Hoarhounds on you (floors 45-49): a Witching, a Lethargy, a Storms or a Dread is used at once, for tanks too. Their Abyssal Cry stuns even through an invulnerability, and the bite that follows kills from full HP."),
+            new(NoteKind.Fixed, "Every kind of stun, sleep and petrification is recognised. An unknown one was taken for a wall in the way, and the tries to reach cover were wasted on it."),
+            new(NoteKind.Fixed, "A death to an attack without a cast is put down to the monster that landed it, not to one killed earlier on the floor."),
+        ]),
         new("0.1.113", "Lethargy and floor 99", [
             new(NoteKind.Fixed, "Attacks slowed by Lethargy: after leaving the area, the character was taken for stuck and walked back into it before it landed. It now waits outside."),
             new(NoteKind.Fixed, "Floor 99: an exit already in sight before the fight no longer counts as the boss being dead, which would skip the preparation."),

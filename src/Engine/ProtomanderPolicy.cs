@@ -53,7 +53,7 @@ public static class ProtomanderPolicy
         bool Spare(Pomander x) => Fresh(x) && (!hardSet || x is not (Pomander.Steel or Pomander.Strength) || p.Count(x) > 1);
 
         // ------------------------------------------------------------ big pulls
-        var bigPull = c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3;
+        var bigPull = c.DeadlyThree || (c.TankPacks ? c.Aggro >= 5 || (c.Aggro >= 4 && c.HpRatio < 0.5f) || (c.Aggro >= 3 && c.HpRatio < 0.4f) : c.Aggro >= 3);
         // One answer per pack: right after a Witching or a Storms, what's on us is harmless or nearly dead.
         var handled = c.SinceWitching < TimeSpan.FromSeconds(25) || c.SinceStorms < TimeSpan.FromSeconds(15);
         // A spare Storms on a crowd saves the Witching, and the kills open the Pylon. The last one stays for a Dread Beast.
@@ -73,6 +73,10 @@ public static class ProtomanderPolicy
         if (cfg.PomanderEmergency && c.InCombat && bigPull && !p.IsBossFloor && !handled && !WitchingReady()
             && p.Floor >= 31 && Fresh(Pomander.Storms))
             return (Pomander.Storms, $"{c.Aggro} enemies on us and no Witching: Storms");
+        // Nor any of those: whoever used one with two or more Hoarhounds on them lived, nine times out of nine.
+        if (cfg.PomanderEmergency && c.InCombat && c.DeadlyThree && !p.IsBossFloor && !handled && !WitchingReady()
+            && !c.UsedThisFloor.Contains(Pomander.Lethargy) && !c.UsedThisFloor.Contains(Pomander.Storms) && dreadWorks && Fresh(Pomander.Dread))
+            return (Pomander.Dread, "three that kill together on us: Dread");
 
         // The set's hour running out: the dreadnaught one-shots the kills the Pylon still wants. Only healthy (no
         // healing while transformed), with the Pylon still closed, a fight on and no hoard to dig up first. The last one is
