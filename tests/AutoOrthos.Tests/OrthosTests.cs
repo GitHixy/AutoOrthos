@@ -115,13 +115,17 @@ public class ProtomanderPolicyTests
     private static Pomander? Pick(PomanderContext c) => ProtomanderPolicy.Decide(c)?.Pomander;
 
     [Theory]
-    [InlineData(18, 2, true)]
-    [InlineData(18, 1, false)]
-    [InlineData(21, 1, true)]
-    public void SerenityLiftsAnItemPenalty(int floor, int count, bool used)
+    [InlineData(18, 2, false, true)]
+    [InlineData(18, 1, false, false)]
+    [InlineData(21, 1, false, true)]
+    [InlineData(59, 1, true, false)]   // the Pylon is open: the next floor may need it more
+    [InlineData(59, 2, true, false)]
+    [InlineData(59, 3, true, true)]    // a full stack
+    public void SerenityLiftsAnItemPenalty(int floor, int count, bool open, bool used)
     {
         var c = With(Ctx(floor), (Pomander.Serenity, count));
         c.ItemPenalty = true;
+        if (open) c.Palace.PassageProgress = 11;
         Assert.Equal(used ? Pomander.Serenity : null, Pick(c));
     }
 

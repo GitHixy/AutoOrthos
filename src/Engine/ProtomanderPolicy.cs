@@ -34,7 +34,7 @@ public static class ProtomanderPolicy
 
         // No items: Serenity is the only way out, a whole floor without potions can kill. Up to 20 the last one is kept.
         if (c.ItemPenalty)
-            return cfg.PomanderSerenity && !c.InCombat && Fresh(Pomander.Serenity) && (p.Floor > 20 || p.Count(Pomander.Serenity) >= 2)
+            return cfg.PomanderSerenity && Fresh(Pomander.Serenity) && c.LiftItemPenalty(20)
                 ? (Pomander.Serenity, "No items on this floor") : null;
         var dreadWorks = !c.KnockbackPenalty;
         // Steel and Strength carry over floors: a new one while the last has more than two minutes left wastes it.
