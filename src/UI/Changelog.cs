@@ -8,6 +8,12 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.111", "Safer walks between rooms", [
+            new(NoteKind.Fixed, "On the way to a hiding place, the character waits for another attack that is about to land across it, instead of running through it."),
+            new(NoteKind.Fixed, "With nothing left to fight and the Pylon of Passage still closed, the character walks to another room. It now stops as soon as a monster is in sight there, and pulls from a distance. It used to walk right up to the group and wake them all."),
+            new(NoteKind.Improved, "With the Pylon of Passage open, a lone sleeping monster that can't be passed without waking it is pulled from range first, instead of being walked into. Tanks taking packs still walk in. Reported by a player."),
+            new(NoteKind.Improved, "Going back and forth against the same wall with nothing to fight in reach, the character goes to another room after 20 seconds, instead of trying the same spot again."),
+        ]),
         new("0.1.110", "Tanks in deadly attacks", [
             new(NoteKind.Fixed, "Tanks, from floor 31 on: when BossMod stops just inside an attack on the ground, the character walks out of it by itself in a fight too, as it already did on the other jobs. These attacks can kill a tank at full HP."),
             new(NoteKind.Improved, "In dreadnaught form, the character goes somewhere else the second time it runs into the same wall, not the third, so less of the transformation is lost. Reported by a player."),
