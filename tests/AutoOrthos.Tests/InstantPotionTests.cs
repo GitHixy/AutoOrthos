@@ -7,6 +7,15 @@ namespace AutoOrthos.Tests;
 public class InstantPotionTests
 {
     [Theory]
+    [InlineData(24108, 20, 8800, 4821.6f)] // Hyper, a tank deep in Heaven-on-High
+    [InlineData(24108, 25, 3600, 3600f)]   // Super, high quality
+    [InlineData(12000, 20, 8800, 2400f)]   // Hyper, few HP
+    [InlineData(12000, 25, 3600, 3000f)]   // Super, high quality: better there
+    [InlineData(0, 20, 8800, 0f)]
+    public void APotionHealsAShareUpToItsCap(uint fullHp, int percent, int cap, float healed)
+        => Assert.Equal(healed, InstantPotionRule.Heals(fullHp, percent, cap), 1);
+
+    [Theory]
     [InlineData(0, 4, true, 0f)]
     [InlineData(1, 4, true, 0.5f)]
     [InlineData(2, 1, false, 0.5f)]
