@@ -8,6 +8,10 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.113", "Lethargy and floor 99", [
+            new(NoteKind.Fixed, "Attacks slowed by Lethargy: after leaving the area, the character was taken for stuck and walked back into it before it landed. It now waits outside."),
+            new(NoteKind.Fixed, "Floor 99: an exit already in sight before the fight no longer counts as the boss being dead, which would skip the preparation."),
+        ]),
         new("0.1.112", "Twisters and Sickly Sneeze", [
             new(NoteKind.Fixed, "Twintania's Clone (floor 40): the character could step off a Twister, not see it yet, take it for gone and walk back into it, dying from full HP. Now it waits for the Twister to show up. Reported by a player."),
             new(NoteKind.Fixed, "Sickly Sneeze (Orthos Goobbue, floors 45-47) has no marker, so its size wasn't known, and from just out of its reach the character ran through it to get behind the monster. Now it stays out of reach, or steps back. Reported by a player."),
