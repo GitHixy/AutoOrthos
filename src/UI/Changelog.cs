@@ -8,6 +8,11 @@ public static partial class Changelog
 {
     public static readonly Release[] Releases =
     [
+        new("0.1.112", "Twisters and Sickly Sneeze", [
+            new(NoteKind.Fixed, "Twintania's Clone (floor 40): the character could step off a Twister, not see it yet, take it for gone and walk back into it, dying from full HP. Now it waits for the Twister to show up. Reported by a player."),
+            new(NoteKind.Fixed, "Sickly Sneeze (Orthos Goobbue, floors 45-47) has no marker, so its size wasn't known, and from just out of its reach the character ran through it to get behind the monster. Now it stays out of reach, or steps back. Reported by a player."),
+            new(NoteKind.Fixed, "The entrance, the appraiser, the shops and the innkeeper are talked to even when the camera faces another way. The game refused, and the character stood there trying again and again."),
+        ]),
         new("0.1.111", "Safer walks between rooms", [
             new(NoteKind.Fixed, "On the way to a hiding place, the character waits for another attack that is about to land across it, instead of running through it."),
             new(NoteKind.Fixed, "With nothing left to fight and the Pylon of Passage still closed, the character walks to another room. It now stops as soon as a monster is in sight there, and pulls from a distance. It used to walk right up to the group and wake them all."),
